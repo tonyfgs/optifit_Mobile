@@ -1,9 +1,21 @@
-import { Text, View } from "react-native";
+import {SafeAreaView, Text, View} from "react-native";
+import Navigation from "@/src/navigation/navigation";
+import HomeScreen from "@/src/screen/HomeScreen";
 
 export default function Index() {
   return (
     <View>
-      <Text>Edit app/index.tsx to edit this screen.</Text>
+            <App/>
+    </View>
+  );
+}
+
+
+function App() {
+  return (
+    <View>
+        <SafeAreaView>
+        </SafeAreaView>
     </View>
   );
 }
