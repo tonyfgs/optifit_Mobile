@@ -1,21 +1,12 @@
-import {SafeAreaView, Text, View} from "react-native";
-import Navigation from "@/src/navigation/navigation";
-import HomeScreen from "@/app/HomeScreen";
+import { SafeAreaView, View } from "react-native";
+import LoginPage from "./LoginPage";
 
 export default function Index() {
   return (
     <View>
-            <App/>
-    </View>
-  );
-}
-
-
-function App() {
-  return (
-    <View>
-        <SafeAreaView>
-        </SafeAreaView>
+      <SafeAreaView>
+        <LoginPage />
+      </SafeAreaView>
     </View>
   );
 }
