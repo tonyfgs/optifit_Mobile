@@ -19,7 +19,7 @@ export default function ExerciceOverview() {
 
     const image = {uri: exercise.imageUri};
     return (
-        <Box>
+        <Box className="h-1/4">
             <ImageBackground
                 source={image}
                 imageStyle={{ borderRadius: 15 }}
@@ -30,12 +30,14 @@ export default function ExerciceOverview() {
                 </HStack>
 
                 <HStack>
-                    <Text className="text-black">{exercise.name}</Text>
-                    <Text className="text-black">{exercise.sets} Sets</Text>
-                    <Text className="text-black">{exercise.difficulty} Difficulty</Text>
 
+                    <Box className="flex-1 items-start">
+                        <Text className="text-black">{exercise.name}</Text>
+                        <Text className="text-black">{exercise.sets} Sets</Text>
+                        <Text className="text-black">{exercise.difficulty} Difficulty</Text>
+                    </Box>
 
-                    <Button className="bg-transparent">
+                    <Button className="bg-transparent items-end ">
                         <AntDesign name="play" size={24} />
                     </Button>
                 </HStack>
