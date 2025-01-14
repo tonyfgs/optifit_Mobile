@@ -1,21 +1,21 @@
-import { Text } from "./components/ui/text";
+import { Text } from "../../../components/ui/text";
 import {
   Button,
   ButtonGroup,
   ButtonIcon,
   ButtonText,
-} from "./components/ui/button";
-import { VStack } from "./components/ui/vstack";
+} from "../../../components/ui/button";
+import { VStack } from "../../../components/ui/vstack";
 import React from "react";
 import {
   ArrowRightIcon,
   LockIcon,
   MailIcon,
   MessageCircleIcon,
-} from "./components/ui/icon";
-import BackButton from "./components/BackButton";
-import Screen from "./components/Screen";
-import { Heading } from "./components/ui/heading";
+} from "../../../components/ui/icon";
+import BackButton from "../../../components/BackButton";
+import Screen from "../../../components/Screen";
+import { Heading } from "../../../components/ui/heading";
 import { Link } from "expo-router";
 
 const resetButtons: IResetButton[] = [
@@ -44,10 +44,9 @@ export default function ResetPasswordPage() {
         </VStack>
         <ButtonGroup space="xl">
           {resetButtons.map((resetButton) => (
-            <Link href={"/CodeSentPage"} asChild>
+            <Link key={resetButton.text} href={"/CodeSentPage"} asChild>
               <Button
                 className="justify-between"
-                key={resetButton.text}
                 size="2xl"
                 action="primary"
                 variant="outline"

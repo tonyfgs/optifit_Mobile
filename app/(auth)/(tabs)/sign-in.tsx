@@ -1,13 +1,13 @@
-import { Text } from "./components/ui/text";
-import { VStack } from "./components/ui/vstack";
-import { Box } from "./components/ui/box";
-import { HStack } from "./components/ui/hstack";
+import { Text } from "../../../components/ui/text";
+import { VStack } from "../../../components/ui/vstack";
+import { Box } from "../../../components/ui/box";
+import { HStack } from "../../../components/ui/hstack";
 import React from "react";
-import SigninForm from "./components/form/SigninForm";
-import Screen from "./components/Screen";
-import { Heading } from "./components/ui/heading";
+import SigninForm from "../../../components/form/SigninForm";
+import Screen from "../../../components/Screen";
+import { Heading } from "../../../components/ui/heading";
 import { Link } from "expo-router";
-import { LinkText } from "./components/ui/link";
+import { LinkText } from "../../../components/ui/link";
 
 export default function SigninPage() {
   return (
@@ -25,7 +25,7 @@ export default function SigninPage() {
           <SigninForm />
           <HStack className="justify-center items-center" space="xs">
             <Text>Tu as déjà un compte ?</Text>
-            <Link href="/LoginPage">
+            <Link href="/sign-in">
               <LinkText bold={true}>Connectes-toi !</LinkText>
             </Link>
           </HStack>
