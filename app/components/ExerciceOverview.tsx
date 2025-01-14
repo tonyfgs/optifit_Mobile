@@ -1,8 +1,10 @@
-
 import React from "react";
-import {View, TouchableOpacity, ImageBackground, ImageBase} from "react-native";
-import { AntDesign } from "@expo/vector-icons"; // Assure-toi d'avoir installé les icônes
-import { Text } from "@/app/src/components/ui/text";
+import {Text} from "./ui/text";
+import {Box} from "./ui/box";
+import {ImageBackground} from "react-native";
+import {HStack} from "@/app/components/ui/hstack";
+import {Button} from "@/app/components/ui/button";
+import {AntDesign} from "@expo/vector-icons";
 
 export default function ExerciceOverview() {
     const exercise = {
@@ -17,34 +19,30 @@ export default function ExerciceOverview() {
 
     const image = {uri: exercise.imageUri};
     return (
-        <View className="h-auto">
+        <Box>
             <ImageBackground
                 source={image}
                 imageStyle={{ borderRadius: 15 }}
-                className="rounded-xl flex-1"  // Ajoutez flex-1 ici pour que l'ImageBackground prenne toute la hauteur disponible
             >
-                <View className="flex-row p-80 ">
+                <HStack >
                     <Text className="font-extrabold text-black">{exercise.time}</Text>
                     <Text className="text-black">{exercise.kcal} kcal</Text>
-                </View>
+                </HStack>
 
-                <View className="flex-row">
+                <HStack>
                     <Text className="text-black">{exercise.name}</Text>
                     <Text className="text-black">{exercise.sets} Sets</Text>
                     <Text className="text-black">{exercise.difficulty} Difficulty</Text>
-                </View>
 
-                <View className="flex items-end">
-                    <TouchableOpacity
-                        onPress={() => console.log("Play exercise started")}
-                    >
-                        <AntDesign name="play" size={50} color="orange"/>
-                    </TouchableOpacity>
-                </View>
+
+                    <Button className="bg-transparent">
+                        <AntDesign name="play" size={24} />
+                    </Button>
+                </HStack>
 
 
             </ImageBackground>
-        </View>
+        </Box>
     );
 
 }

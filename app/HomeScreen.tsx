@@ -1,10 +1,9 @@
 import {SafeAreaView, StyleSheet, View} from "react-native";
 import React from "react";
-import {Avatar, AvatarFallbackText, AvatarImage,} from "@/app/src/components/ui/avatar"
+import {Avatar, AvatarFallbackText, AvatarImage,} from "@/app/components/ui/avatar"
 import {AntDesign} from "@expo/vector-icons";
-import {Text} from "@/app/src/components/ui/text";
-import {Box} from "@/app/src/components/ui/box";
-import ExerciceOverview from "@/src/component/ExerciceOverview";
+import {Text} from "@/app/components/ui/text";
+import ExerciceOverview from "@/app/components/ExerciceOverview";
 
 
 export default function HomeScreen() {

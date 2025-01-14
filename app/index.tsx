@@ -1,6 +1,6 @@
 import {SafeAreaView, Text, View} from "react-native";
 import Navigation from "@/src/navigation/navigation";
-import HomeScreen from "@/src/screen/HomeScreen";
+import HomeScreen from "@/app/HomeScreen";
 
 export default function Index() {
   return (

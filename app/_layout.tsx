@@ -1,7 +1,7 @@
 import "../global.css";
-import { GluestackUIProvider } from "./src/components/ui/gluestack-ui-provider";
-import HomeScreen from "@/src/screen/HomeScreen";
-import ProfileScreen from "@/src/screen/ProfileScreen";
+import { GluestackUIProvider } from "@/app/components/ui/gluestack-ui-provider";
+import HomeScreen from "@/app/HomeScreen";
+import ProfileScreen from "@/app/ProfileScreen";
 import React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import {
