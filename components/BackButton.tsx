@@ -1,10 +1,9 @@
 import { AntDesign } from "@expo/vector-icons";
 import { Button, ButtonActions } from "./ui/button";
-import { AntDesignIconNames } from "@expo/vector-icons/build/AntDesign";
 import { Href, Link } from "expo-router";
 
 type props = {
-  icon?: AntDesignIconNames;
+  icon?: any;
   link: Href;
   action?: ButtonActions;
 };

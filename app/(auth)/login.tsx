@@ -1,16 +1,15 @@
-import { Text } from "../components/ui/text";
-import { VStack } from "../components/ui/vstack";
-import { Button, ButtonGroup } from "../components/ui/button";
+import { Text } from "@/components/ui/text";
+import { VStack } from "@/components/ui/vstack";
+import { Button, ButtonGroup } from "@/components/ui/button";
 import { Feather } from "@expo/vector-icons";
-import { HStack } from "../components/ui/hstack";
+import { HStack } from "@/components/ui/hstack";
 import React from "react";
-import { FeatherIconNames } from "@expo/vector-icons/build/Feather";
-import { Box } from "../components/ui/box";
-import { Heading } from "../components/ui/heading";
+import { Box } from "@/components/ui/box";
+import { Heading } from "@/components/ui/heading";
 import { Link } from "expo-router";
-import { LinkText } from "../components/ui/link";
-import LoginForm from "../components/form/LoginForm";
-import Screen from "../components/Screen";
+import { LinkText } from "@/components/ui/link";
+import LoginForm from "@/components/form/LoginForm";
+import Screen from "@/components/Screen";
 
 const socialNetworkButtons: ISocialNetworkButtons[] = [
   { icon: "instagram" },
@@ -19,7 +18,7 @@ const socialNetworkButtons: ISocialNetworkButtons[] = [
 ];
 
 interface ISocialNetworkButtons {
-  icon: FeatherIconNames;
+  icon: any;
 }
 
 export default function LoginPage() {
@@ -56,7 +55,7 @@ export default function LoginPage() {
                 <LinkText bold={true}>Inscris-toi !</LinkText>
               </Link>
             </HStack>
-            <Link className="text-center" href="/(auth)/reset-password">
+            <Link className="text-center" href="/reset-password">
               <LinkText bold={true}>Mot de passe oublié ?</LinkText>
             </Link>
           </VStack>

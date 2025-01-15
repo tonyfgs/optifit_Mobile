@@ -1,25 +1,15 @@
-import { Redirect, Stack } from "expo-router";
+import { Slot, Stack} from "expo-router";
 
-import { useSession } from "@/ctx";
-import { Text } from "@/components/ui/text";
+import {SafeAreaView, View} from "react-native";
 
-export default function AppLayout() {
-  const { session, isLoading } = useSession();
-  // You can keep the splash screen open, or render a loading screen like we do here.
-  if (isLoading) {
-    return <Text>Loading...</Text>;
-  }
+export default function AuthLayout() {
 
-  // Only require authentication within the (app) group's layout as users
-  // need to be able to access the (auth) group and sign in again.
-  if (!session) {
-    return <Redirect href="/login" />;
-  }
-
-  return (
-    <Stack>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen name="modal" options={{ presentation: "modal" }} />
-    </Stack>
-  );
+    return (
+        <Stack>
+            <Stack.Screen name="code-send" options={{headerShown: false}}/>
+            <Stack.Screen name="sign-in" options={{headerShown: false}}/>
+            <Stack.Screen name="login" options={{headerShown: false}}/>
+            <Stack.Screen name="reset-password" options={{headerShown: false}}/>
+        </Stack>
+    );
 }

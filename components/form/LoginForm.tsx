@@ -2,7 +2,7 @@ import React from "react";
 import { Button, ButtonIcon, ButtonText } from "../ui/button";
 import { ArrowRightIcon } from "../ui/icon";
 import { Link } from "expo-router";
-
+import {Text} from "react-native";
 export default function LoginForm() {
   const REQUIRED_ERROR = "Au moins un des champs requis est vide !";
   const [emailValue, setEmailValue] = React.useState("");
@@ -70,11 +70,12 @@ export default function LoginForm() {
     //     </Button>
     //   </VStack>
     // </FormControl>
-    <Link href={"/sign-in"} asChild>
-      <Button size="xl" onPress={handleSubmit}>
-        <ButtonText>Se connecter</ButtonText>
-        <ButtonIcon as={ArrowRightIcon} />
-      </Button>
-    </Link>
+    // <Link href={"/sign-in"} asChild>
+    //   <Button size="xl" onPress={handleSubmit}>
+    //     <ButtonText>Se connecter</ButtonText>
+    //     <ButtonIcon as={ArrowRightIcon} />
+    //   </Button>
+    // </Link>
+      <Text>sdf</Text>
   );
 }

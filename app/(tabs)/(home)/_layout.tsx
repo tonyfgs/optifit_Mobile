@@ -1,9 +1,9 @@
 import { Stack } from "expo-router";
 
-export default function RootLayout() {
+export default function RootoLayout() {
   return (
     <Stack>
-      <Stack.Screen name="HomeScreen" />
+      <Stack.Screen name="index" />
     </Stack>
   );
 }

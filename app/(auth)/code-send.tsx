@@ -1,13 +1,13 @@
-import BackButton from "../../../components/BackButton";
+import BackButton from "@/components/BackButton";
 import React from "react";
-import { Card } from "../../../components/ui/card";
-import Screen from "../../../components/Screen";
-import { Heading } from "../../../components/ui/heading";
+import { Card } from "@/components/ui/card";
+import Screen from "@/components/Screen";
+import { Heading } from "@/components/ui/heading";
 import { AntDesign } from "@expo/vector-icons";
-import { VStack } from "../../../components/ui/vstack";
-import { Text } from "../../../components/ui/text";
-import { Button, ButtonIcon, ButtonText } from "../../../components/ui/button";
-import { LockIcon } from "../../../components/ui/icon";
+import { VStack } from "@/components/ui/vstack";
+import { Text } from "@/components/ui/text";
+import { Button, ButtonIcon, ButtonText } from "@/components/ui/button";
+import { LockIcon } from "@/components/ui/icon";
 
 function truncateEmail(email: string) {
   const splitedEmail = email.split("@");
@@ -23,7 +23,7 @@ type props = { email?: string };
 export default function CodeSentPage({ email }: props) {
   return (
     <Screen>
-      <BackButton icon="close" link={"/(auth)/log-in"} action="primary" />
+      <BackButton icon="close" link={"/login"} action="primary" />
       <Card className="rounded-3xl mt-16">
         <VStack space="lg">
           <AntDesign
