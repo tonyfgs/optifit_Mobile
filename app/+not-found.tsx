@@ -9,7 +9,7 @@ export default function NotFoundScreen() {
     <>
       <Stack.Screen options={{ title: 'Oops!' }} />
       <View style={styles.container}>
-        <Text>This screen doesn't exist: {pathname}</Text>
+        <Text>This screen {pathname} doesn't exist: {pathname}</Text>
           <Text>Go to home screen!</Text>
       </View>
     </>

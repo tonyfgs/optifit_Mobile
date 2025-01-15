@@ -1,9 +1,13 @@
 import { Stack } from "expo-router";
+import React from "react";
 
 export default function RootoLayout() {
   return (
-    <Stack>
-      <Stack.Screen name="index" />
+      <Stack screenOptions={{
+          headerShown: false,
+          presentation: "modal",
+      }}>
+      <Stack.Screen name="HomeScreen" />
     </Stack>
   );
 }

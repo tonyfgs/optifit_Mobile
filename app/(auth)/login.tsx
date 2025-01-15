@@ -1,5 +1,6 @@
 import Screen from "@/components/Screen";
-import { Text } from "react-native";
+import {SafeAreaView, Text} from "react-native";
+import React from "react";
 
 const socialNetworkButtons: ISocialNetworkButtons[] = [
   { icon: "instagram" },
@@ -13,9 +14,12 @@ interface ISocialNetworkButtons {
 
 export default function LoginPage() {
   return (
-    <Screen>
-      <Text>Tmp</Text>
-    </Screen>
+      <SafeAreaView>
+        <Screen>
+          <Text>Tmp</Text>
+        </Screen>
+      </SafeAreaView>
+
     // <Screen>
     //   <Box className="h-full justify-center">
     //     <VStack space="2xl">

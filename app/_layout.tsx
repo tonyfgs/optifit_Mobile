@@ -3,7 +3,8 @@ import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import { SessionProvider } from "@/ctx";
-import { Slot } from "expo-router";
+import {Slot, Stack} from "expo-router";
+import "@/global.css";
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
@@ -26,7 +27,7 @@ export default function RootLayout() {
 
   return (
     <SessionProvider>
-      <Slot />
+      <Slot/>
     </SessionProvider>
   );
 }
