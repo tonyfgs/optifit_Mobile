@@ -1,6 +1,7 @@
-import Screen from "@/components/Screen";
-import {SafeAreaView, Text} from "react-native";
-import React from "react";
+import Screen from "@/components/ui/Screen";
+import CustomText from "@/components/ui/Text";
+import { Link } from "expo-router";
+import { View } from "react-native";
 
 const socialNetworkButtons: ISocialNetworkButtons[] = [
   { icon: "instagram" },
@@ -14,11 +15,36 @@ interface ISocialNetworkButtons {
 
 export default function LoginPage() {
   return (
-      <SafeAreaView>
-        <Screen>
-          <Text>Tmp</Text>
-        </Screen>
-      </SafeAreaView>
+    <Screen>
+      <View className="flex flex-col gap-4">
+        <View className="flex flex-col gap-2">
+          <CustomText center={true} size="3xl" bold={true}>
+            Connexion à Optifit
+          </CustomText>
+          <CustomText center={true} size="lg">
+            Personnalise ton expérience du sport avec Optifit, ton nouveau coach
+            IA.
+          </CustomText>
+        </View>
+        {/* <LoginForm /> */}
+        <View className="flex flex-col gap-2">
+          <CustomText center={true}>
+            Tu n'as pas encore de compte ?
+            <Link href="/(auth)/sign-in">
+              <CustomText bold={true} isLink={true}>
+                {" "}
+                Inscris-toi !
+              </CustomText>
+            </Link>
+          </CustomText>
+          <Link href="/reset-password">
+            <CustomText center={true} bold={true} isLink={true}>
+              Mot de passe oublié ?
+            </CustomText>
+          </Link>
+        </View>
+      </View>
+    </Screen>
 
     // <Screen>
     //   <Box className="h-full justify-center">

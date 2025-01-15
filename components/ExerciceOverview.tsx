@@ -3,7 +3,7 @@ import { Text } from "./ui/text";
 import { Box } from "./ui/box";
 import { ImageBackground } from "react-native";
 import { HStack } from "@/components/ui/hstack";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/Button";
 import { AntDesign } from "@expo/vector-icons";
 
 export default function ExerciceOverview() {

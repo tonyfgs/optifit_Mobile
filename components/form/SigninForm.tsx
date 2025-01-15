@@ -1,4 +1,4 @@
-import { Button, ButtonText, ButtonIcon } from "../ui/button";
+import { Button, ButtonText, ButtonIcon } from "../ui/Button";
 import {
   FormControl,
   FormControlLabel,

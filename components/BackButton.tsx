@@ -1,5 +1,5 @@
 import { AntDesign } from "@expo/vector-icons";
-import { Button, ButtonActions } from "./ui/button";
+import { Button, ButtonActions } from "./ui/Button";
 import { Href, Link } from "expo-router";
 
 type props = {
