@@ -1,8 +1,8 @@
 import { PropsWithChildren } from "react";
-import { Box } from "./ui/box";
+import { View } from "react-native";
 
 type props = PropsWithChildren;
 
 export default function Screen({ children }: props) {
-  return <Box className={"h-full p-4"}>{children}</Box>;
+  return <View className={"h-full p-4"}>{children}</View>;
 }

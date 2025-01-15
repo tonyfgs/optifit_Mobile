@@ -3,9 +3,7 @@ import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import { SessionProvider } from "@/ctx";
-import { Slot, Stack } from "expo-router";
-import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
-
+import { Slot } from "expo-router";
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
@@ -15,7 +13,6 @@ export default function RootLayout() {
     SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
     ...FontAwesome.font,
   });
-
 
   useEffect(() => {
     if (loaded) {
@@ -28,10 +25,8 @@ export default function RootLayout() {
   }
 
   return (
-      <SessionProvider>
-        <GluestackUIProvider>
-          <Slot/>
-        </GluestackUIProvider>
-      </SessionProvider>
-  );}
-
+    <SessionProvider>
+      <Slot />
+    </SessionProvider>
+  );
+}
