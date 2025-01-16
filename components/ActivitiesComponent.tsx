@@ -100,10 +100,12 @@ export default function ActivitiesComponent() {
             <LineChart
                 scrollRef={ref}
                 data={lineData}
+                areaChart
                 curved
                 initialSpacing={0}
                 rotateLabel
                 isAnimated={true}
+                startFillColor="orange"
                 curveType={CurveType.QUADRATIC}
             />
         </View>

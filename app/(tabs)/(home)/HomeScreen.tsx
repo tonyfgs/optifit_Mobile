@@ -10,13 +10,13 @@ import ActivitiesComponent from "@/components/ActivitiesComponent";
 export default function HomeScreen() {
 
     return (
-        <SafeAreaView>
             <Screen>
             <ScrollView>
 
                 <View >
                     <WelcomeComponent/>
                 </View>
+
 
                 <View className="mt-2">
                     <View className="flex-row justify-between items-center mb-4">
@@ -34,6 +34,8 @@ export default function HomeScreen() {
                 <WorkoutCardComponent/>
             </View>
 
+
+
                 <View className="mt-2">
                     <View className="flex-row justify-between items-center mb-4">
                         <Text className="text-lg font-bold text-black">Activities</Text>
@@ -44,9 +46,7 @@ export default function HomeScreen() {
 
 
 
-
             </ScrollView>
             </Screen>
-        </SafeAreaView>
     );
 }

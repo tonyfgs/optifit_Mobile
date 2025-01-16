@@ -5,8 +5,6 @@ import HomeScreen from "@/app/(tabs)/(home)/HomeScreen";
 export default function App() {
 
     return (
-        <SafeAreaView>
           <HomeScreen/>
-        </SafeAreaView>
     );
 }

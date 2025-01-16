@@ -7,7 +7,7 @@ type props = PropsWithChildren;
 export default function Screen({ children }: props) {
   return (
     <SafeAreaView>
-      <View className={"h-full p-4"}>{children}</View>
+      <View className={"h-full pl-2 pr-2"}>{children}</View>
     </SafeAreaView>
   );
 }
