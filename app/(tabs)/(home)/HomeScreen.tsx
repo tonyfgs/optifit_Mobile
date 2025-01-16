@@ -20,14 +20,6 @@ export default function HomeScreen() {
 
                 <View className="mt-2">
                     <View className="flex-row justify-between items-center mb-4">
-                        <Text className="text-lg font-bold text-black">Activities</Text>
-                        <Text className="text-orange-500 font-semibold">See All</Text>
-                    </View>
-                    <ActivitiesComponent/>
-                </View>
-
-                <View className="mt-2">
-                    <View className="flex-row justify-between items-center mb-4">
                         <Text className="text-lg font-bold text-black">Fitness Metrics</Text>
                         <Text className="text-orange-500 font-semibold">See All</Text>
                     </View>
@@ -42,6 +34,13 @@ export default function HomeScreen() {
                 <WorkoutCardComponent/>
             </View>
 
+                <View className="mt-2">
+                    <View className="flex-row justify-between items-center mb-4">
+                        <Text className="text-lg font-bold text-black">Activities</Text>
+                        <Text className="text-orange-500 font-semibold">See All</Text>
+                    </View>
+                    <ActivitiesComponent/>
+                </View>
 
 
 

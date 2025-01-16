@@ -15,12 +15,12 @@ export default function ActivitiesComponent() {
     ]);
 
     const months = ['1d','1w','1m','1y','All']
-    const changeMonthSelected = (ind) => {
+    const changeMonthSelected = (ind: number) => {
         const selectedMonth = months[ind];
         setDateSelected(selectedMonth);
 
         // Update lineData based on the selected month
-        let newData;
+        let newData: React.SetStateAction<{ value: number; }[]>;
         switch (selectedMonth) {
             case '1d':
                 newData = [
