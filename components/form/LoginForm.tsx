@@ -1,75 +1,72 @@
-import React from "react";
-import { Text } from "react-native";
+import { View, ViewProps } from "react-native";
+import TextInput from "./FormInput";
 import Button from "../ui/Button";
-export default function LoginForm() {
-  const REQUIRED_ERROR = "Au moins un des champs requis est vide !";
-  const [emailValue, setEmailValue] = React.useState("");
-  const [isEmailInvalid, setIsEmailInvalid] = React.useState(false);
-  const [passwordValue, setPasswordValue] = React.useState("");
-  const [isPasswordInvalid, setIsPasswordInvalid] = React.useState(false);
-  const [isFormInvalid, setIsFormInvalid] = React.useState(false);
-  const handleSubmit = () => {
-    //check for empty fields
-    setIsEmailInvalid(emailValue == "");
-    setIsPasswordInvalid(passwordValue == "");
-    setIsFormInvalid(isEmailInvalid || isPasswordInvalid);
-  };
+import PasswordTextInput from "./SecretTextInput";
+import React from "react";
+import { EMPTY_FIELD, INVALID_EMAIL } from "../Errors";
+import FormError from "./FormError";
+import { isEmail } from "validator";
+import { useSession } from "@/ctx";
+import { router } from "expo-router";
 
-  return (
-    <FormControl className="gap-4" isInvalid={isFormInvalid}>
-      <FormControl isInvalid={isEmailInvalid}>
-        <FormControlLabel>
-          <FormControlLabelText bold={true}>Adresse mail</FormControlLabelText>
-        </FormControlLabel>
-        <Input variant="outline" size="xl">
-          <InputIcon color="black" as={MailIcon} />
-          <InputField
-            value={emailValue}
-            onChangeText={setEmailValue}
-            placeholder="Test@optifit.com"
+export default React.forwardRef<any, ViewProps>(
+  (props, ref): React.ReactElement => {
+    const { ...rest } = props;
+    const [email, setEmail] = React.useState("");
+    const [password, setPassword] = React.useState("");
+    const [error, setError] = React.useState("");
+    const [isFormValid, setIsFormValid] = React.useState(true);
+    const { signIn } = useSession();
+
+    const validateForm = () => {
+      setError("");
+      setIsFormValid(true);
+    };
+
+    const invalidateForm = (error: string) => {
+      setError(error);
+      setIsFormValid(false);
+    };
+
+    const onSubmit = () => {
+      if (email != "") {
+        if (isEmail(email)) {
+          if (password != "") {
+            validateForm();
+            signIn();
+            router.replace("/HomeScreen");
+          } else {
+            invalidateForm(EMPTY_FIELD);
+          }
+        } else {
+          invalidateForm(INVALID_EMAIL);
+        }
+      } else {
+        invalidateForm(EMPTY_FIELD);
+      }
+    };
+
+    return (
+      <View className="gap-4" {...ref} {...rest}>
+        <View className="gap-4">
+          <TextInput
+            beforeIcon="mail"
+            placeholder="Test@Optifit.com"
+            onChangeText={setEmail}
+            value={email}
+            label={"Adresse mail"}
           />
-        </Input>
-      </FormControl>
-      <FormControl isInvalid={isPasswordInvalid}>
-        <FormControlLabel>
-          <FormControlLabelText bold={true}>Mot de passe</FormControlLabelText>
-        </FormControlLabel>
-        <PasswordField value={passwordValue} onChangeText={setPasswordValue} />
-      </FormControl>
-      <VStack>
-        <FormError text={REQUIRED_ERROR} />
-        <Button size="xl" onPress={handleSubmit}>
-          <ButtonText>Se connecter</ButtonText>
-          <ButtonIcon as={ArrowRightIcon} />
+          <PasswordTextInput
+            label="Mot de passe"
+            onChangeText={setPassword}
+            value={password}
+          />
+        </View>
+        <FormError isVisible={!isFormValid}>{error}</FormError>
+        <Button onPress={onSubmit} afterIcon="arrowright">
+          Se connecter
         </Button>
-      </VStack>
-    </FormControl>
-    <FormControl className="gap-4">
-      <FormControl>
-        <FormControlLabel>
-          <FormControlLabelText bold={true}>Adresse mail</FormControlLabelText>
-        </FormControlLabel>
-        <Input variant="outline" size="xl">
-          <InputIcon color="black" as={MailIcon} />
-          <InputField placeholder="Test@optifit.com" />
-        </Input>
-      </FormControl>
-      <FormControl>
-        <FormControlLabel>
-          <FormControlLabelText bold={true}>Mot de passe</FormControlLabelText>
-        </FormControlLabel>
-        <PasswordField />
-      </FormControl>
-      <VStack>
-        <FormError text={"REQUIRED_ERROR"} />
-        <Button size="xl">
-          <ButtonText>Se connecter</ButtonText>
-          <ButtonIcon as={ArrowRightIcon} />
-        </Button>
-      </VStack>
-    </FormControl>
-    <Link href={"/sign-in"} asChild>
-      <Button title="Se connecter"/>
-    </Link>
-  );
-}
+      </View>
+    );
+  }
+);

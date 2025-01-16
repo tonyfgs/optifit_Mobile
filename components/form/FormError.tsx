@@ -1,19 +1,29 @@
-import {
-  FormControlError,
-  FormControlErrorIcon,
-  FormControlErrorText,
-} from "../ui/form-control";
-import { AlertCircleIcon } from "../ui/icon";
+import React from "react";
+import { View } from "react-native";
+import Text, { ExtendedTextProps } from "../ui/Text";
+import { MaterialIcons } from "@expo/vector-icons";
 
-type props = { text: string };
-
-export default function FormError({ text }: props) {
-  return (
-    <FormControlError className="mb-2 border-[1px] border-red-500 p-4 rounded-3xl bg-red-100 gap-2">
-      <FormControlErrorIcon as={AlertCircleIcon} />
-      <FormControlErrorText className="text-black font-bold">
-        {text}
-      </FormControlErrorText>
-    </FormControlError>
-  );
+interface Props extends ExtendedTextProps {
+  isVisible: boolean;
 }
+
+export default React.forwardRef<any, Props>(
+  (props, ref): React.ReactElement => {
+    const { isVisible, ...rest } = props;
+
+    const buildClassName = (): string => {
+      return (
+        "flex-row items-center gap-2 bg-red-300 p-4 border-2 border-red-500 rounded-3xl" +
+        " " +
+        (isVisible ? "block" : "hidden")
+      );
+    };
+
+    return (
+      <View className={buildClassName()} {...ref}>
+        <MaterialIcons name="error" size={24} color={"red"} />
+        <Text position="center" weight="bold" {...rest} />
+      </View>
+    );
+  }
+);

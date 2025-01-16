@@ -1,23 +1,29 @@
+import { router } from "expo-router";
+import Button from "./ui/Button";
+import { TouchableOpacityProps } from "react-native";
 import { AntDesign } from "@expo/vector-icons";
-import { Button, ButtonActions } from "./ui/Button";
-import { Href, Link } from "expo-router";
+import React from "react";
+import { AntDesignIconNames } from "./Icons";
 
-type props = {
-  icon?: any;
-  link: Href;
-  action?: ButtonActions;
-};
-
-export default function BackButton({ icon, link, action }: props) {
-  return (
-    <Button className="h-16 w-16 mb-4" action={action ?? "secondary"}>
-      <Link href={link}>
-        <AntDesign
-          name={icon ?? "arrowleft"}
-          size={30}
-          color={action == "primary" ? "white" : "black"}
-        />
-      </Link>
-    </Button>
-  );
+interface Props extends TouchableOpacityProps {
+  icon?: AntDesignIconNames;
 }
+
+export default React.forwardRef<any, Props>(
+  (props, ref): React.ReactElement => {
+    const { icon, onPress } = props;
+    const defaultOnPress = () => {
+      router.back();
+    };
+
+    return (
+      <Button
+        className="h-16 w-16 mb-4"
+        onPress={onPress ?? defaultOnPress}
+        {...ref}
+      >
+        <AntDesign name={icon ?? "arrowleft"} size={24} />
+      </Button>
+    );
+  }
+);
