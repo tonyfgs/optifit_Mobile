@@ -1,15 +1,14 @@
-import { View, ViewProps } from "react-native";
-import TextInput from "./FormInput";
-import Button from "../ui/Button";
 import React from "react";
-import PasswordTextInput from "./SecretTextInput";
+import { View, ViewProps } from "react-native";
 import { isEmail } from "validator";
 import { EMPTY_FIELD, INVALID_EMAIL, NOT_MATCHING_PASSWORD } from "../Errors";
+import Button from "../ui/Button";
 import FormError from "./FormError";
+import TextInput from "./FormInput";
+import PasswordTextInput from "./SecretTextInput";
 
 export default React.forwardRef<any, ViewProps>(
-  (props, ref): React.ReactElement => {
-    const { ...rest } = props;
+  ({ ...props }, ref): React.ReactElement => {
     const [email, setEmail] = React.useState("");
     const [password, setPassword] = React.useState("");
     const [confirmPassword, setConfirmPassword] = React.useState("");
@@ -52,7 +51,7 @@ export default React.forwardRef<any, ViewProps>(
     };
 
     return (
-      <View className="gap-4" {...ref} {...rest}>
+      <View className="gap-4" {...ref} {...props}>
         <View className="gap-4">
           <TextInput
             beforeIcon="mail"

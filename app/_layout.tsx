@@ -1,15 +1,16 @@
+import { SessionProvider } from "@/ctx";
+import "@/global.css";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import { useFonts } from "expo-font";
+import { Slot } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
-import { SessionProvider } from "@/ctx";
-import {Slot, Stack} from "expo-router";
-import "@/global.css";
 
+// Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const [loaded, error] = useFonts({
+  const [loaded] = useFonts({
     SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
     ...FontAwesome.font,
   });
@@ -26,7 +27,7 @@ export default function RootLayout() {
 
   return (
     <SessionProvider>
-      <Slot/>
+      <Slot />
     </SessionProvider>
   );
 }

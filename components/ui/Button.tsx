@@ -8,7 +8,7 @@ import { Size } from "../Constants";
 export type ButtonStyle = "default" | "outline" | "secondary";
 
 //@ts-ignore
-interface Props extends TouchableOpacityProps {
+export interface ButtonProps extends TouchableOpacityProps {
   size?: Size;
   style?: ButtonStyle;
   insideClassName?: string;
@@ -16,9 +16,9 @@ interface Props extends TouchableOpacityProps {
   afterIcon?: AntDesignIconNames;
 }
 
-export default React.forwardRef<any, Props>(
-  (props, ref): React.ReactElement => {
-    const {
+export default React.forwardRef<any, ButtonProps>(
+  (
+    {
       size,
       style,
       beforeIcon,
@@ -27,9 +27,10 @@ export default React.forwardRef<any, Props>(
       className,
       insideClassName,
       children,
-      ...rest
-    } = props;
-
+      ...props
+    },
+    ref
+  ): React.ReactElement => {
     const getButtonStyle = (): string => {
       switch (style ?? "default") {
         case "default":
@@ -67,11 +68,23 @@ export default React.forwardRef<any, Props>(
           return 30;
         case "3xl":
           return 36;
+        case "4xl":
+          return 36;
+        case "5xl":
+          return 42;
+        case "6xl":
+          return 48;
+        case "7xl":
+          return 54;
+        case "8xl":
+          return 60;
+        case "9xl":
+          return 66;
       }
     };
 
     return (
-      <View className={getButtonStyle()} {...ref} {...rest}>
+      <View className={getButtonStyle()} {...ref} {...props}>
         <TouchableOpacity
           className={"flex-row justify-center items-center gap-2 p-4 w-full"}
           onPress={onPress}

@@ -2,8 +2,10 @@ import React, { useState } from "react";
 import FormInput, { FormInputProps } from "./FormInput";
 
 export default React.forwardRef<any, FormInputProps>(
-  (props, ref): React.ReactElement => {
-    const { onBlur, onChangeText, value, label, ...rest } = props;
+  (
+    { onBlur, onChangeText, value, label, ...props },
+    ref
+  ): React.ReactElement => {
     const [showPassword, setShowPassword] = useState(false);
 
     const toggleShowPassword = () => {
@@ -22,7 +24,7 @@ export default React.forwardRef<any, FormInputProps>(
         onPress={toggleShowPassword}
         secureTextEntry={!showPassword}
         {...ref}
-        {...rest}
+        {...props}
       />
     );
   }

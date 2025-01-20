@@ -1,10 +1,11 @@
 import React from "react";
+import { User } from "./model/User";
 import { useStorageState } from "./useStorageState";
 
 const AuthContext = React.createContext<{
-  signIn: () => void;
+  signIn: (user: User) => void;
   signOut: () => void;
-  session?: string | null;
+  session?: User | null;
   isLoading: boolean;
 }>({
   signIn: () => null,
@@ -13,31 +14,23 @@ const AuthContext = React.createContext<{
   isLoading: false,
 });
 
-// This hook can be used to access the user info.
 export function useSession() {
-  const value = React.useContext(AuthContext);
-  if (process.env.NODE_ENV !== "production") {
-    if (!value) {
-      throw new Error("useSession must be wrapped in a <SessionProvider />");
-    }
-  }
-
-  return value;
+  return React.useContext(AuthContext);
 }
 
-export function SessionProvider(props: React.PropsWithChildren) {
-  const [[isLoading, session], setSession] = useStorageState("session");
+export function SessionProvider(props: Readonly<React.PropsWithChildren>) {
+  const [[isLoading, sessionStr], setSessionStr] = useStorageState("session");
+
+  const session = sessionStr ? User.fromJSON(JSON.parse(sessionStr)) : null;
+
   return (
     <AuthContext.Provider
       value={{
-        signIn: () => {
-          // Add your login logic here
-          // For example purposes, we'll just set a fake session in storage
-          //This likely would be a JWT token or other session data
-          setSession("John Doe");
+        signIn: (user: User) => {
+          setSessionStr(JSON.stringify(user));
         },
         signOut: () => {
-          setSession(null);
+          setSessionStr(null);
         },
         session,
         isLoading,

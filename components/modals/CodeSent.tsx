@@ -1,9 +1,9 @@
 import BackButton from "@/components/BackButton";
 import Button from "@/components/ui/Button";
-import { AntDesign } from "@expo/vector-icons";
-import { GestureResponderEvent, Modal, ModalProps, View } from "react-native";
 import Text from "@/components/ui/Text";
+import { AntDesign } from "@expo/vector-icons";
 import React from "react";
+import { GestureResponderEvent, Modal, ModalProps, View } from "react-native";
 import Screen from "../ui/Screen";
 
 interface Props extends ModalProps {
@@ -12,11 +12,9 @@ interface Props extends ModalProps {
 }
 
 export default React.forwardRef<any, Props>(
-  (props, ref): React.ReactElement => {
-    const { email, onPress, ...rest } = props;
-
+  ({ email, onPress, ...props }, ref): React.ReactElement => {
     return (
-      <Modal {...ref} animationType="fade" {...rest}>
+      <Modal {...ref} animationType="fade" {...props}>
         <Screen>
           <BackButton onPress={onPress} />
           <View className="gap-4">

@@ -1,16 +1,14 @@
+import { MaterialIcons } from "@expo/vector-icons";
 import React from "react";
 import { View } from "react-native";
 import Text, { ExtendedTextProps } from "../ui/Text";
-import { MaterialIcons } from "@expo/vector-icons";
 
 interface Props extends ExtendedTextProps {
   isVisible: boolean;
 }
 
 export default React.forwardRef<any, Props>(
-  (props, ref): React.ReactElement => {
-    const { isVisible, ...rest } = props;
-
+  ({ isVisible, ...props }, ref): React.ReactElement => {
     const buildClassName = (): string => {
       return (
         "flex-row items-center gap-2 bg-red-300 p-4 border-2 border-red-500 rounded-3xl" +
@@ -22,7 +20,7 @@ export default React.forwardRef<any, Props>(
     return (
       <View className={buildClassName()} {...ref}>
         <MaterialIcons name="error" size={24} color={"red"} />
-        <Text position="center" weight="bold" {...rest} />
+        <Text position="center" weight="bold" {...props} />
       </View>
     );
   }

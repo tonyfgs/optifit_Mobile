@@ -1,7 +1,7 @@
+import { AntDesign } from "@expo/vector-icons";
 import React from "react";
 import { TextInput, TextInputProps, View } from "react-native";
 import { AntDesignIconNames } from "../Icons";
-import { AntDesign } from "@expo/vector-icons";
 import Text from "../ui/Text";
 export interface FormInputProps extends TextInputProps {
   afterIcon?: AntDesignIconNames;
@@ -12,8 +12,8 @@ interface Props extends FormInputProps {
 }
 
 export default React.forwardRef<any, Props>(
-  (props, ref): React.ReactElement => {
-    const {
+  (
+    {
       onBlur,
       onChangeText,
       value,
@@ -22,9 +22,10 @@ export default React.forwardRef<any, Props>(
       label,
       placeholder,
       onPress,
-      ...rest
-    } = props;
-
+      ...props
+    },
+    ref
+  ): React.ReactElement => {
     return (
       <View className="gap-2">
         <Text weight="bold">{label}</Text>
@@ -37,7 +38,7 @@ export default React.forwardRef<any, Props>(
             onChangeText={onChangeText}
             value={value}
             {...ref}
-            {...rest}
+            {...props}
           />
           {afterIcon != null ? (
             <AntDesign name={afterIcon} size={24} onPress={onPress} />

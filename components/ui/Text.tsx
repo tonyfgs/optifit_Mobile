@@ -20,18 +20,10 @@ export interface ExtendedTextProps extends TextProps {
 }
 
 export default React.forwardRef<any, ExtendedTextProps>(
-  (props, ref): React.ReactElement => {
-    const {
-      position,
-      color,
-      size,
-      weight,
-      isLink,
-      className,
-      children,
-      ...rest
-    } = props;
-
+  (
+    { position, color, size, weight, isLink, className, children, ...props },
+    ref
+  ): React.ReactElement => {
     const buildClassName = () => {
       const textSize = toTextSize(size ?? "lg");
       const textColor = toTextColor(color ?? "black");
@@ -54,7 +46,7 @@ export default React.forwardRef<any, ExtendedTextProps>(
     };
 
     return (
-      <Text className={buildClassName()} {...ref} {...rest}>
+      <Text className={buildClassName()} {...ref} {...props}>
         {children}
       </Text>
     );
