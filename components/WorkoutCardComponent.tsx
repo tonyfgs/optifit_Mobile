@@ -20,7 +20,7 @@ export default function WorkoutCardComponent({
   };
 
   const styleImage = () => {
-    return `w-full h-full `;
+    return `w-full h `;
   };
   const router = useRouter();
   return (
