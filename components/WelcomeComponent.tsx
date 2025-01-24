@@ -1,6 +1,7 @@
-import {Image, Text, TouchableOpacity, View} from "react-native";
+import {Image, ImageBackground, Text, TouchableOpacity, View} from "react-native";
 import {Ionicons} from "@expo/vector-icons";
 import React from "react";
+import {useSession} from "@/ctx";
 
 export default function WelcomeComponent() {
     const date = new Date();
@@ -9,25 +10,31 @@ export default function WelcomeComponent() {
         month: 'long',
         day: 'numeric',
     });
+    const {session} = useSession();
+
+
 
     return (
-      <View className="rounded-2xl overflow-hidden shadow-lg h-auto bg-black pb-4">
+      <View className="rounded-2xl overflow-hidden shadow-lg h-full bg-black justify-center">
+            <ImageBackground
+                source={require("assets/images/black-back.png")}
+                className="w-full h-full justify-center"
+            >
 
-          <View className="flex-row m-4 ">
-              <Ionicons name="calendar" size={24} color="white" />
-              <Text className="text-gray-400 text-2xl mb-2 ml-1">{formattedDate}</Text>
+              <View className="flex-row items-center justify-between">
+                  <View className="flex-row items-center  w-full">
+                      <Image className="h-16 w-16 rounded-2xl"
+                             source={require("assets/images/sigma-profile.jpeg")}
+                      />
 
-          </View>
-
-          <View className="flex-row items-center justify-between m-2">
-              <View className="flex-row items-center">
-                  <Image className="h-20 w-24 rounded-2xl"
-                         source={require("assets/images/sigma-profile.jpeg")}
-                  />
-                  <Text className="text-white text-4xl font-extrabold ml-2 ">Hello, Tata Yoyo!</Text>
+                      <View>
+                          <Text className="text-gray-500 font-semibold ml-4">{formattedDate}</Text>
+                          <Text className="text-white text-4xl ml-4 mt-0.5">Hello {session} !</Text>
+                      </View>
+                  </View>
               </View>
-          </View>
 
+            </ImageBackground>
       </View>
   );
 }
