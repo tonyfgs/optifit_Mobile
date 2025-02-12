@@ -1,12 +1,14 @@
 import {SafeAreaView, Text, View} from "react-native";
 import React from "react";
+import Error, {ProblemProps} from "@/app/(utility)/Error";
+import NotFound from "@/components/error/NotFoundProblem";
+import {NOT_FOUND} from "@/components/Errors";
 
 export default function HelpsScreen() {
     return (
         <SafeAreaView>
             <View>
-                <Text className="m-7 font-extrabold">Welcome to Help Screen </Text>
-                <Text>We will do it soon</Text>
+                <NotFound/>
             </View>
         </SafeAreaView>
 
