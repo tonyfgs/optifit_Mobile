@@ -2,7 +2,6 @@ import { Workout } from "@/model/Workout";
 import { AntDesign, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React from "react";
-import { ImageBackground, Text, TouchableOpacity, View } from "react-native";
 
 interface WorkoutCardComponentProps {
   exercise?: Workout;
@@ -20,7 +19,7 @@ export default function WorkoutCardComponent({
   };
 
   const styleImage = () => {
-    return `w-full h `;
+    return `w-full h-full `;
   };
   const router = useRouter();
   return (
