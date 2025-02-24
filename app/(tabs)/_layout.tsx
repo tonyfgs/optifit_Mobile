@@ -1,4 +1,4 @@
-import { Redirect, Tabs } from "expo-router";
+import {Redirect, Tabs, useRouter} from "expo-router";
 import { useSession } from "@/ctx";
 import React from "react";
 import { AntDesign, Ionicons, MaterialIcons } from "@expo/vector-icons";
@@ -7,6 +7,7 @@ import Loading from "../loading";
 export default function TabBarLayout() {
   const { session, isLoading } = useSession();
 
+  const router = useRouter()
   const sizeIcon = 24;
   // You can keep the splash screen open, or render a loading screen like we do here.
   if (isLoading) {

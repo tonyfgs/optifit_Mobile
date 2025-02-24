@@ -5,7 +5,6 @@ export default function RootoLayout() {
   return (
       <Stack screenOptions={{
           headerShown: false,
-          presentation: "modal",
       }}>
           <Stack.Screen name="ProfileScreen" />
       </Stack>

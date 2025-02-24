@@ -5,9 +5,13 @@ export default function RootoLayout() {
     return (
         <Stack screenOptions={{
             headerShown: false,
-            presentation: "modal",
-        }}>
-            <Stack.Screen name="ExerciceScreen" />
+        }}
+               initialRouteName={"ExercicesScreen"}
+       >
+            <Stack.Screen name="ExercicesScreen" />
+
+            <Stack.Screen name="WorkoutScreen"/>
+
         </Stack>
 
     );

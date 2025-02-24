@@ -2,6 +2,7 @@ import {ImageBackground, Text, TouchableOpacity, View} from "react-native";
 import React from "react";
 import {AntDesign, MaterialCommunityIcons} from "@expo/vector-icons";
 import {Workout} from "@/model/Workout";
+import {Link, useRouter} from "expo-router";
 
 interface WorkoutCardComponentProps {
     exercise: Workout,
@@ -15,19 +16,15 @@ export default function WorkoutCardComponent({exercise, height, background}: Wor
 
 
     const style = () => {
-        return `rounded-2xl overflow-hidden ${background ?? "bg-black"}`
+        return `h-full rounded-2xl overflow-hidden ${background ?? "bg-black"}`
     }
 
     const styleImage = () => {
-        return `w-full h `
+        return `w-full h-full `
     }
-
-    console.log(styleImage())
-
-    console.log(style())
-
+    const router = useRouter();
     return (
-        <View className={style()}>
+        <View className="h-full rounded-2xl overflow-hidden bg-black">
 
 
                 <ImageBackground
@@ -57,8 +54,10 @@ export default function WorkoutCardComponent({exercise, height, background}: Wor
                             </Text>
                         </View>
                     </View>
-
-                    <TouchableOpacity className="absolute bottom-2 right-4 p-4 rounded-full">
+                    <TouchableOpacity className="absolute bottom-2 right-4 p-4 rounded-full"
+                                      onPress={() => {
+                                          router.push("/WorkoutScreen");
+                                      }}>
                         <AntDesign name="play" size={50} color="orange"/>
                     </TouchableOpacity>
                 </ImageBackground>

@@ -9,11 +9,12 @@ import {Workout} from "@/model/Workout";
 
 
 export default function HomeScreen() {
-    const exercise = new Workout("Développé couché",  25,"8 Series Workout", 412, "assets/images/Sigma-2.png","Intense" );
+    const exercise = new Workout("Faire caca par terre",  25,"8 Series Workout", 412, "assets/images/Sigma-2.png","Intense" );
 
     return (
+        <ScrollView className="h-full ">
             <Screen>
-            <ScrollView className="h-full ">
+
 
                 <View className="h-1/6 justify-center">
                     <WelcomeComponent />
@@ -31,7 +32,7 @@ export default function HomeScreen() {
                     <CalendarComponent />
                 </View>
 
-                <View className="h-1/5">
+                <View className="h-1/5 mt-8">
                     <View className="flex-row justify-between items-center mb-4">
                         <Text className="text-lg font-bold text-black">
                             Workout
@@ -54,8 +55,7 @@ export default function HomeScreen() {
                     </View>
                     <ActivitiesComponent />
                 </View>
-
-            </ScrollView>
             </Screen>
+            </ScrollView>
     );
 }
