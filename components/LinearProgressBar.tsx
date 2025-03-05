@@ -36,7 +36,7 @@ export default function LinearProgressBar({ duration = 10 }) {
 
     return (
         <View className="w-full p-4 items-center">
-            <Text className="text-center mb-2">Temps restant : {timeLeft}s</Text>
+            <Text className="text-center mb-2 color-white font-extrabold">Temps restant : {timeLeft}s</Text>
             <View className="w-full h-4 bg-gray-200 rounded-full overflow-hidden mb-4">
                 <Animated.View
                     style={{ width: progressWidth }}
@@ -51,6 +51,7 @@ export default function LinearProgressBar({ duration = 10 }) {
             >
                 <Text className="text-white font-bold">
                     {isRunning ? 'En cours...' : 'Play'}
+
                 </Text>
             </TouchableOpacity>
         </View>
