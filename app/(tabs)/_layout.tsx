@@ -1,13 +1,12 @@
 import { useSession } from "@/ctx";
 import { AntDesign, Ionicons, MaterialIcons } from "@expo/vector-icons";
-import { Redirect, Tabs, useRouter } from "expo-router";
+import { Redirect, Tabs } from "expo-router";
 import React from "react";
 import Loading from "../loading";
 
 export default function TabBarLayout() {
   const { session, isLoading } = useSession();
 
-  const router = useRouter();
   const sizeIcon = 24;
   if (isLoading) {
     return <Loading />;
@@ -16,7 +15,6 @@ export default function TabBarLayout() {
   if (!session) {
     return <Redirect href={"/log-in"} />;
   }
-  console.log(session);
   if (!session.isQuizDone()) {
     return <Redirect href={"/quiz"} />;
   }

@@ -1,9 +1,9 @@
+import Text from "@/components/ui/Text";
 import { Workout } from "@/model/Workout";
 import { AntDesign, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React from "react";
-import Text from "@/components/ui/Text"
-import {ImageBackground, TouchableOpacity, View} from "react-native";
+import { ImageBackground, TouchableOpacity, View } from "react-native";
 
 interface WorkoutCardComponentProps {
   exercise?: Workout;

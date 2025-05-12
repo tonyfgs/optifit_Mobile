@@ -1,7 +1,7 @@
 import { User } from "@/model/User";
 import { IUserService } from "./user.service.interface";
 
-export class UserServiceStub implements IUserService {
+export class UserStubService implements IUserService {
   private readonly users: User[] = [
     new User(
       "Alice",
@@ -165,7 +165,15 @@ export class UserServiceStub implements IUserService {
     ),
   ];
 
-  login(email: string, password: string): User | undefined {
-    return this.users.find((x) => x.email === email && x.password === password);
+  async login(email: string, password: string): Promise<User> {
+    const user = this.users.find(
+      (x) => x.email === email && x.password === password
+    );
+
+    if (!user) {
+      throw new Error("No user.");
+    }
+
+    return user;
   }
 }

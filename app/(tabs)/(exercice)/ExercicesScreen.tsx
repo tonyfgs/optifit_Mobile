@@ -1,9 +1,11 @@
-import { getExercices } from "@/api/services/ExercicesServices";
+import { ExerciceService } from "@/api/services/exercice/ExercicesServices";
 import WorkoutCardComponent from "@/components/WorkoutCardComponent";
 import { Workout } from "@/model/Workout";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { FlatList, Text, TouchableOpacity, View } from "react-native";
+
+const service = new ExerciceService();
 
 export default function ExercicesScreen() {
   const [exercices, setExercices] = useState<Workout[]>([]);
@@ -14,7 +16,7 @@ export default function ExercicesScreen() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const data = await getExercices();
+        const data = await service.getExercices();
         setExercices(data);
       } catch (err: any) {
         setError(err.message);

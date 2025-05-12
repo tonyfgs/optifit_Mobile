@@ -1,5 +1,5 @@
+import { UserStubService } from "@/api/services/user/user.service.stub";
 import { useSession } from "@/ctx";
-import { UserServiceStub } from "@/service/user/user.service.stub";
 import { router } from "expo-router";
 import React from "react";
 import { View, ViewProps } from "react-native";
@@ -10,7 +10,7 @@ import FormError from "./FormError";
 import TextInput from "./FormInput";
 import PasswordTextInput from "./SecretTextInput";
 
-const userService = new UserServiceStub();
+const userService = new UserStubService();
 
 export default React.forwardRef<any, ViewProps>(
   ({ ...props }, ref): React.ReactElement => {
@@ -36,12 +36,14 @@ export default React.forwardRef<any, ViewProps>(
           if (password != "") {
             validateForm();
             const user = userService.login(email, password);
-            if (user) {
-              signIn(user);
-              router.replace("/HomeScreen");
-            } else {
-              invalidateForm("Email ou mot de passe incorrect");
-            }
+            user.then((u) => {
+              if (u) {
+                signIn(u);
+                router.replace("/HomeScreen");
+              } else {
+                invalidateForm("Email ou mot de passe incorrect");
+              }
+            });
           } else {
             invalidateForm(EMPTY_FIELD);
           }

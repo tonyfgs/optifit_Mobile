@@ -1,4 +1,4 @@
-import { getExercices } from "@/api/services/ExercicesServices";
+import { ExerciceService } from "@/api/services/exercice/ExercicesServices";
 import ActivitiesComponent from "@/components/ActivitiesComponent";
 import CalendarComponent from "@/components/CalendarComponent";
 import WelcomeComponent from "@/components/WelcomeComponent";
@@ -7,6 +7,9 @@ import Screen from "@/components/ui/Screen";
 import { Workout } from "@/model/Workout";
 import React, { useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
+
+const service = new ExerciceService();
+
 export default function HomeScreen() {
   const [exercices, setExercices] = useState<Workout[]>([]);
 
@@ -16,7 +19,7 @@ export default function HomeScreen() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const data = await getExercices();
+        const data = await service.getExercices();
         setExercices(data);
       } catch (err: any) {}
     };

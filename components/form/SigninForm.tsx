@@ -32,7 +32,6 @@ export default React.forwardRef<any, ViewProps>(
             if (confirmPassword != "") {
               if (confirmPassword == password) {
                 validateForm();
-                console.log("tmp");
               } else {
                 invalidateForm(NOT_MATCHING_PASSWORD);
               }

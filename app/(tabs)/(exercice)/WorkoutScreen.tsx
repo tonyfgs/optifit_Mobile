@@ -1,8 +1,10 @@
-import { getExercices } from "@/api/services/ExercicesServices";
+import { ExerciceService } from "@/api/services/exercice/ExercicesServices";
 import WorkoutPresentationComponent from "@/components/WorkoutPresentationComponent";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
+
+const service = new ExerciceService();
 
 export default function WorkoutScreen() {
   const router = useRouter();
@@ -14,7 +16,7 @@ export default function WorkoutScreen() {
   useEffect(() => {
     const loadExercices = async () => {
       try {
-        const data = await getExercices();
+        const data = await service.getExercices();
         setExercices(data);
       } catch (err: any) {
         setError(err.message);
