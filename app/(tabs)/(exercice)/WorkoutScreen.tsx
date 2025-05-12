@@ -1,7 +1,6 @@
-
-import React, { useEffect, useState } from 'react';
-import { View, ActivityIndicator, Text } from 'react-native';
-import { useRouter } from 'expo-router';
+import React, {useEffect, useState} from 'react';
+import {ActivityIndicator, Text, View} from 'react-native';
+import {useRouter} from 'expo-router';
 import WorkoutPresentationComponent from "@/components/WorkoutPresentationComponent";
 import {getExercices} from "@/api/services/ExercicesServices";
 

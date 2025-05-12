@@ -1,4 +1,4 @@
-import {SafeAreaView, ScrollView, Text, View} from "react-native";
+import {ScrollView, Text, View} from "react-native";
 import React, {useEffect, useState} from "react";
 import WorkoutCardComponent from "@/components/WorkoutCardComponent";
 import Screen from "@/components/ui/Screen";
@@ -6,10 +6,8 @@ import CalendarComponent from "@/components/CalendarComponent";
 import WelcomeComponent from "@/components/WelcomeComponent";
 import ActivitiesComponent from "@/components/ActivitiesComponent";
 import {Workout} from "@/model/Workout";
-import {useRouter} from "expo-router";
 import {getExercices} from "@/api/services/ExercicesServices";
-import {customRandom, random} from "nanoid";
-import {getRandomNumber} from "react-native-svg/lib/typescript/lib/util";
+
 export default function HomeScreen() {
 
     const [exercices, setExercices] = useState<Workout[]>([]);
