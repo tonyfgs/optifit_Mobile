@@ -7,7 +7,6 @@ import Screen from "@/components/ui/Screen";
 import { Workout } from "@/model/Workout";
 import React, { useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
-
 export default function HomeScreen() {
   const [exercices, setExercices] = useState<Workout[]>([]);
 
