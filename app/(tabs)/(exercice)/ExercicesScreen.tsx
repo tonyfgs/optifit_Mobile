@@ -1,47 +1,54 @@
-import {FlatList, SafeAreaView, Text, View} from "react-native";
-import React from "react";
-import HeaderProfileComponent from "@/components/HeaderProfileComponent";
-import Screen from "@/components/ui/Screen";
+import React, { useEffect, useState } from 'react';
+import { FlatList, Text, TouchableOpacity, View } from 'react-native';
+import { getExercices } from "@/api/services/ExercicesServices";
+import { useRouter } from "expo-router";
+import { Workout } from "@/model/Workout";
 import WorkoutCardComponent from "@/components/WorkoutCardComponent";
-import {useSession} from "@/ctx";
-import {Workout} from "@/model/Workout";
-import LinearTimer from "react-native-linear-timer";
 
 export default function ExercicesScreen() {
-    const [text, onChangeText] = React.useState("");
-    const exercise = [new Workout("Développé couché",  25,"8 Series Workout", 412, "assets/images/Sigma-2.png","Intense" ),
-    new Workout("Curl halterné", 30, "8 Series Workout", 342,  "assets/images/Sigma.jpg","Medium" ),
-        new Workout("Tirage Vertival", 29, "8 Series Workout", 793,  "assets/images/Sigma.jpg","Easy" )];
+    const [exercices, setExercices] = useState<Workout[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+    const router = useRouter();
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const data = await getExercices();
+                setExercices(data);
+            } catch (err: any) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchData();
+    }, []);
+
+    if (loading) {
+        return <Text className="text-white">Chargement...</Text>;
+    }
+
+    if (error) {
+        return <Text className="text-red-500">Erreur : {error}</Text>;
+    }
 
     return (
-    <View className="h-full p-2 mt-11">
 
-        <FlatList
-            ListHeaderComponent={
-                <>
-                    <View className="">
-                        <HeaderProfileComponent/>
-                    </View>
-                    <View className="mt-4">
-                        <View className="flex-row justify-between items-center mb-4">
-                            <Text className="text-lg font-bold text-black">Séance du jour</Text>
-                        </View>
-                    </View>
-                </>
-
-            }
-            data={exercise}
-            className="h-full"
-            renderItem={({ item }: { item: Workout }) =>
-
-                <View className="mt-2 h-52">
-                    <WorkoutCardComponent exercise={item}/>
-                </View>
-            }
-        />
-
-    </View>
-
-
+        <View className="p-4">
+            <FlatList
+                data={exercices}
+                keyExtractor={(item) => item.id}
+                renderItem={({ item }) => (
+                    <TouchableOpacity
+                        className="p-4 mb-2 bg-gray-800 rounded-lg"
+                        onPress={() => router.push({ pathname: "/WorkoutScreen", params: { workout: JSON.stringify(item) } })}
+                    >
+                        <WorkoutCardComponent exercise={item} background={"black"} />
+                    </TouchableOpacity>
+                )}
+            />
+        </View>
     );
 }

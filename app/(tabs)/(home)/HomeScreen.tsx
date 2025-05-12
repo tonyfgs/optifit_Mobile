@@ -1,15 +1,34 @@
 import {SafeAreaView, ScrollView, Text, View} from "react-native";
-import React from "react";
+import React, {useEffect, useState} from "react";
 import WorkoutCardComponent from "@/components/WorkoutCardComponent";
 import Screen from "@/components/ui/Screen";
 import CalendarComponent from "@/components/CalendarComponent";
 import WelcomeComponent from "@/components/WelcomeComponent";
 import ActivitiesComponent from "@/components/ActivitiesComponent";
 import {Workout} from "@/model/Workout";
-
-
+import {useRouter} from "expo-router";
+import {getExercices} from "@/api/services/ExercicesServices";
+import {customRandom, random} from "nanoid";
+import {getRandomNumber} from "react-native-svg/lib/typescript/lib/util";
 export default function HomeScreen() {
-    const exercise = new Workout("Faire caca par terre",  25,"8 Series Workout", 412, "assets/images/Sigma-2.png","Intense" );
+
+    const [exercices, setExercices] = useState<Workout[]>([]);
+
+    const getRandomNumber = (min: number, max: number) => {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    };
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const data = await getExercices();
+                setExercices(data);
+            } catch (err: any) {
+
+            }
+        };
+
+        fetchData();
+    }, []);
 
     return (
         <ScrollView className="h-full ">
@@ -41,7 +60,7 @@ export default function HomeScreen() {
                             See All
                         </Text>
                     </View>
-                    <WorkoutCardComponent exercise={exercise} background="bg-black" />
+                    <WorkoutCardComponent exercise={exercices[getRandomNumber(0,3)]} background="bg-black" />
                 </View>
 
                 <View className="h-1/5 mt-8">
