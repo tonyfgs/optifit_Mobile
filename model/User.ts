@@ -6,7 +6,7 @@ import {
 } from "./enums/Enums";
 
 export class User {
-  private _name: string;
+  private _name: string | undefined;
   private _age: number | undefined;
   private _height: number | undefined;
   private _weight: number | undefined;
@@ -22,7 +22,7 @@ export class User {
   private _password: string;
 
   constructor(
-    name: string,
+    name: string | undefined,
     age: number | undefined,
     height: number | undefined,
     weight: number | undefined,
@@ -54,7 +54,7 @@ export class User {
   }
 
   // Getters
-  get name(): string {
+  get name(): string | undefined {
     return this._name;
   }
 
@@ -111,7 +111,7 @@ export class User {
   }
 
   // Setters
-  set name(value: string) {
+  set name(value: string | undefined) {
     this._name = value;
   }
 

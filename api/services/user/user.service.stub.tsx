@@ -20,7 +20,7 @@ export class UserStubService implements IUserService {
       "password1"
     ),
     new User(
-      "Bob",
+      undefined,
       undefined,
       undefined,
       undefined,
