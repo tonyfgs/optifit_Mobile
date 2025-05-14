@@ -1,4 +1,4 @@
-import { ExerciceService } from "@/api/services/exercice/ExercicesServices";
+import { ExerciceAPIService } from "@/api/services/exercice/exercice.service.api";
 import ActivitiesComponent from "@/components/ActivitiesComponent";
 import CalendarComponent from "@/components/CalendarComponent";
 import WelcomeComponent from "@/components/WelcomeComponent";
@@ -8,7 +8,7 @@ import { Workout } from "@/model/Workout";
 import React, { useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 
-const service = new ExerciceService();
+const service = new ExerciceAPIService();
 
 export default function HomeScreen() {
   const [exercices, setExercices] = useState<Workout[]>([]);

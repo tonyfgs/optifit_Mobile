@@ -1,9 +1,9 @@
+import { AntDesign } from "@expo/vector-icons";
 import React from "react";
 import { TouchableOpacity, TouchableOpacityProps, View } from "react-native";
-import CustomText from "./Text";
-import { AntDesign } from "@expo/vector-icons";
-import { AntDesignIconNames } from "../Icons";
 import { Size } from "../Constants";
+import { AntDesignIconNames } from "../Icons";
+import CustomText from "./Text";
 
 export type ButtonStyle = "default" | "outline" | "secondary";
 

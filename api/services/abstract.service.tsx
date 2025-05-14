@@ -1,30 +1,41 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getItemAsync } from "expo-secure-store";
 import apiClient from "../client";
 import { AUTH } from "../endpoints";
 
-const ACCESS_TOKEN_PATH = "access-token";
-const REFRESH_TOKEN_PATH = "refresh-token";
-
 export abstract class AbstractService {
-  protected async request<T>(callback: () => Promise<T>): Promise<T> {
-    try {
-      return await callback();
-    } catch (error: any) {
-      if (error.response?.status === 401) {
-        const success = await this.tryRefreshToken();
-        if (success) {
-          return await callback();
-        } else {
-          throw new Error("Session expired");
-        }
-      }
-      throw error;
-    }
+  protected IDP_URL =
+    "https://codefirst.iut.uca.fr/containers/Optifit-optifit-ef-api/api/v1";
+  protected URL =
+    "https://codefirst.iut.uca.fr/containers/Optifit-optifit-ef-api/api/v1";
+
+  protected CLIENT_ID = "mobile-app";
+  protected CLIENT_SECRET = "super-secret";
+
+  protected SCOPES =
+    "openid profile training.generate training.read offline_access";
+
+  protected ACCESS_TOKEN_PATH = "access-token";
+  protected REFRESH_TOKEN_PATH = "refresh-token";
+
+  protected async request(path: string, options: RequestInit = {}) {
+    const token = await getItemAsync(this.ACCESS_TOKEN_PATH);
+    const res = await fetch(`${this.URL}${path}`, {
+      ...options,
+      headers: {
+        ...(options.headers || {}),
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    return token && res.status === 401
+      ? await this.tryRefreshToken()
+      : await res.json();
   }
 
   private async tryRefreshToken(): Promise<boolean> {
     try {
-      const refreshToken = await AsyncStorage.getItem(REFRESH_TOKEN_PATH);
+      const refreshToken = await AsyncStorage.getItem(this.REFRESH_TOKEN_PATH);
 
       if (!refreshToken) return false;
 
@@ -34,18 +45,15 @@ export abstract class AbstractService {
 
       const { accessToken, refreshToken: newRefreshToken } = response.data;
 
-      // Save new tokens
-      await AsyncStorage.setItem(ACCESS_TOKEN_PATH, accessToken);
-      await AsyncStorage.setItem("refreshToken", newRefreshToken);
+      await AsyncStorage.setItem(this.ACCESS_TOKEN_PATH, accessToken);
+      await AsyncStorage.setItem(this.REFRESH_TOKEN_PATH, newRefreshToken);
 
-      // Update apiClient headers
       apiClient.defaults.headers.common[
         "Authorization"
       ] = `Bearer ${accessToken}`;
 
       return true;
     } catch (e) {
-      console.error("Refresh token failed", e);
       return false;
     }
   }

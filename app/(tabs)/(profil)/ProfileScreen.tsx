@@ -1,8 +1,8 @@
-import { SafeAreaView, Text, View } from "react-native";
-import React from "react";
 import Button from "@/components/ui/Button";
 import { useSession } from "@/ctx";
 import { router } from "expo-router";
+import React from "react";
+import { SafeAreaView, Text, View } from "react-native";
 
 export default function ProfileScreen() {
   const { signOut } = useSession();

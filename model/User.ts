@@ -6,37 +6,52 @@ import {
 } from "./enums/Enums";
 
 export class User {
-  private _name: string | undefined;
-  private _age: number | undefined;
-  private _height: number | undefined;
-  private _weight: number | undefined;
-  private _sexe: boolean | undefined; // true = Male, false = Female
-  private _logo: string | undefined;
-  private _nbSessionPerWeek: number | undefined;
-  private _goal: string | undefined;
-  private _healthProblems: EHealthProblem[] | undefined;
-  private _sport: ESport | undefined;
-  private _sleepLevel: ESleepLevel | undefined;
-  private _sportLevel: ESportLevel | undefined;
-  private _email: string;
-  private _password: string;
+  private _name?: string;
+  private _age?: number;
+  private _height?: number;
+  private _weight?: number;
+  private _sexe?: boolean; // true = Male, false = Female
+  private _logo?: string;
+  private _nbSessionPerWeek?: number;
+  private _goal?: string;
+  private _healthProblems?: EHealthProblem[];
+  private _sport?: ESport;
+  private _sleepLevel?: ESleepLevel;
+  private _sportLevel?: ESportLevel;
+  private _email?: string;
+  private _password?: string;
 
-  constructor(
-    name: string | undefined,
-    age: number | undefined,
-    height: number | undefined,
-    weight: number | undefined,
-    sexe: boolean | undefined,
-    logo: string | undefined,
-    nbSessionPerWeek: number | undefined,
-    goal: string | undefined,
-    healthProblems: EHealthProblem[] | undefined,
-    sport: ESport | undefined,
-    sleepLevel: ESleepLevel | undefined,
-    sportLevel: ESportLevel | undefined,
-    email: string,
-    password: string
-  ) {
+  constructor({
+    name,
+    age,
+    height,
+    weight,
+    sexe,
+    logo,
+    nbSessionPerWeek,
+    goal,
+    healthProblems,
+    sport,
+    sleepLevel,
+    sportLevel,
+    email,
+    password,
+  }: {
+    name?: string;
+    age?: number;
+    height?: number;
+    weight?: number;
+    sexe?: boolean;
+    logo?: string;
+    nbSessionPerWeek?: number;
+    goal?: string;
+    healthProblems?: EHealthProblem[];
+    sport?: ESport;
+    sleepLevel?: ESleepLevel;
+    sportLevel?: ESportLevel;
+    email?: string;
+    password?: string;
+  } = {}) {
     this._name = name;
     this._age = age;
     this._height = height;
@@ -82,7 +97,7 @@ export class User {
     return this._nbSessionPerWeek;
   }
 
-  get goals(): string | undefined {
+  get goal(): string | undefined {
     return this._goal;
   }
 
@@ -90,7 +105,7 @@ export class User {
     return this._healthProblems;
   }
 
-  get sports(): ESport | undefined {
+  get sport(): ESport | undefined {
     return this._sport;
   }
 
@@ -102,11 +117,11 @@ export class User {
     return this._sportLevel;
   }
 
-  get email(): string {
+  get email(): string | undefined {
     return this._email;
   }
 
-  get password(): string {
+  get password(): string | undefined {
     return this._password;
   }
 
@@ -139,7 +154,7 @@ export class User {
     this._nbSessionPerWeek = value;
   }
 
-  set goals(value: string | undefined) {
+  set goal(value: string | undefined) {
     this._goal = value;
   }
 
@@ -147,7 +162,7 @@ export class User {
     this._healthProblems = value;
   }
 
-  set sports(value: ESport | undefined) {
+  set sport(value: ESport | undefined) {
     this._sport = value;
   }
 
@@ -184,21 +199,40 @@ export class User {
   }
 
   static fromJSON(json: any): User {
-    return new User(
-      json._name,
-      json._age,
-      json._height,
-      json._weight,
-      json._sexe,
-      json._logo,
-      json._nbSessionPerWeek,
-      json._goal,
-      json._healthProblems,
-      json._sport,
-      json._sleepLevel,
-      json._sportLevel,
-      json._email,
-      json._password
-    );
+    return new User({
+      name: json.name,
+      age: json.age,
+      height: json.height,
+      weight: json.weight,
+      sexe: json.sexe,
+      logo: json.logo,
+      nbSessionPerWeek: json.nbSessionPerWeek,
+      goal: json.goal,
+      healthProblems: json.healthProblems,
+      sport: json.sport,
+      sleepLevel: json.sleepLevel,
+      sportLevel: json.sportLevel,
+      email: json.email,
+      password: json.password,
+    });
+  }
+
+  toJSON(): any {
+    return JSON.stringify({
+      name: this.name,
+      age: this.age,
+      height: this.height,
+      weight: this.weight,
+      sexe: this.sexe,
+      logo: this.logo,
+      nbSessionPerWeek: this.nbSessionPerWeek,
+      goal: this.goal,
+      healthProblems: this.healthProblems,
+      sport: this.sport,
+      sleepLevel: this.sleepLevel,
+      sportLevel: this.sportLevel,
+      email: this.email,
+      password: this.password,
+    });
   }
 }

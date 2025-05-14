@@ -35,13 +35,13 @@ export default React.forwardRef<any, ViewProps>(
         if (isEmail(email)) {
           if (password != "") {
             validateForm();
-            const user = userService.login(email, password);
+            const user = userService.login(email, password).catch((e) => {
+              invalidateForm("Email ou mot de passe incorrect");
+            });
             user.then((u) => {
               if (u) {
                 signIn(u);
                 router.replace("/HomeScreen");
-              } else {
-                invalidateForm("Email ou mot de passe incorrect");
               }
             });
           } else {

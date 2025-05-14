@@ -1,13 +1,13 @@
+import BackButton from "@/components/BackButton";
+import { EMPTY_FIELD, INVALID_EMAIL } from "@/components/Errors";
+import FormError from "@/components/form/FormError";
+import TextInput from "@/components/form/FormInput";
+import CodeSent from "@/components/modals/CodeSent";
 import Button from "@/components/ui/Button";
 import Screen from "@/components/ui/Screen";
 import Text from "@/components/ui/Text";
-import TextInput from "@/components/form/FormInput";
-import BackButton from "@/components/BackButton";
-import { View } from "react-native";
 import React from "react";
-import CodeSent from "@/components/modals/CodeSent";
-import FormError from "@/components/form/FormError";
-import { EMPTY_FIELD, INVALID_EMAIL } from "@/components/Errors";
+import { View } from "react-native";
 import { isEmail } from "validator";
 
 export default function ResetPasswordWithEmail() {

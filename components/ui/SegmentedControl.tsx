@@ -1,7 +1,7 @@
-import React from "react";
 import SegmentedControl, {
   SegmentedControlProps,
 } from "@react-native-segmented-control/segmented-control";
+import React from "react";
 
 export default React.forwardRef<any, SegmentedControlProps>(
   (props, ref): React.ReactElement => {

@@ -27,7 +27,7 @@ export function SessionProvider(props: Readonly<React.PropsWithChildren>) {
     <AuthContext.Provider
       value={{
         signIn: (user: User) => {
-          setSessionStr(JSON.stringify(user));
+          setSessionStr(user.toJSON());
         },
         signOut: () => {
           setSessionStr(null);

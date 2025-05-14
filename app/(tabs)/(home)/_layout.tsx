@@ -3,9 +3,11 @@ import React from "react";
 
 export default function RootoLayout() {
   return (
-      <Stack screenOptions={{
-          headerShown: false,
-      }}>
+    <Stack
+      screenOptions={{
+        headerShown: false,
+      }}
+    >
       <Stack.Screen name="HomeScreen" />
     </Stack>
   );

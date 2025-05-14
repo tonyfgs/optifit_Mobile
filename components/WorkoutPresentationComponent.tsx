@@ -9,12 +9,12 @@ import { ImageBackground, Text, TouchableOpacity, View } from "react-native";
 type WorkoutPresentationComponentProps = {
   workout: Workout;
   dataExercise: Workout[];
-  router: Router; // Typage précis recommandé selon ta navigation
+  router: Router;
 };
 
 export default function WorkoutPresentationComponent({
   workout,
-}: WorkoutPresentationComponentProps) {
+}: Readonly<WorkoutPresentationComponentProps>) {
   const router = useRouter();
   return (
     <ImageBackground
@@ -38,10 +38,8 @@ export default function WorkoutPresentationComponent({
             </TouchableOpacity>
           </View>
 
-          {/* Permet de pousser le reste du contenu vers le bas */}
           <View className="flex-grow" />
 
-          {/* Texte en bas */}
           <View className="items-center mb-10">
             <Text className="text-white bg-transparent border-2 border-white px-3 py-1 rounded-full text-2xl font-bold">
               {workout.nbSeries} x {workout.nbRepetitions}
@@ -52,7 +50,6 @@ export default function WorkoutPresentationComponent({
             </Text>
           </View>
 
-          {/* Barre de progression */}
           <View className="mb-5">
             <LinearProgressBar duration={workout.duration} />
           </View>

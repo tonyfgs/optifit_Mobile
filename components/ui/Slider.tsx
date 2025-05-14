@@ -1,5 +1,5 @@
-import React from "react";
 import Slider, { SliderProps } from "@react-native-community/slider";
+import React from "react";
 
 export default React.forwardRef<any, SliderProps>(
   ({ ...props }, ref): React.ReactElement => {

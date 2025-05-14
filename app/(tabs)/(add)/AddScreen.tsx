@@ -1,15 +1,15 @@
-import {SafeAreaView, View, Text} from "react-native";
-import React from "react";
 import InternalError from "@/components/error/InternalErrorProblem";
+import React from "react";
+import { SafeAreaView, View } from "react-native";
 
 export default function AddScreen() {
-    return (
-        <SafeAreaView>
-            <View>
-                <InternalError/>
-            </View>
-        </SafeAreaView>
-    );
+  return (
+    <SafeAreaView>
+      <View>
+        <InternalError />
+      </View>
+    </SafeAreaView>
+  );
 }
 
 //<Text className="m-7 font-extrabold">Welcome to Add Screen </Text>

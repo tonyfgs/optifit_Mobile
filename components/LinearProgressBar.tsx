@@ -49,9 +49,7 @@ export default function LinearProgressBar({ duration = 10 }) {
       <TouchableOpacity
         onPress={startAnimation}
         disabled={isRunning}
-        className={`px-4 py-2 rounded-full ${
-          isRunning ? "bg-orange-400" : "bg-orange-400"
-        }`}
+        className={"px-4 py-2 rounded-full bg-orange-400"}
       >
         <Text className="text-white font-bold">
           {isRunning ? "En cours..." : "Play"}

@@ -1,10 +1,10 @@
-import { ExerciceService } from "@/api/services/exercice/ExercicesServices";
+import { ExerciceAPIService } from "@/api/services/exercice/exercice.service.api";
 import WorkoutPresentationComponent from "@/components/WorkoutPresentationComponent";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
 
-const service = new ExerciceService();
+const service = new ExerciceAPIService();
 
 export default function WorkoutScreen() {
   const router = useRouter();

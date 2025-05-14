@@ -7,23 +7,15 @@ import { ImageBackground, TouchableOpacity, View } from "react-native";
 
 interface WorkoutCardComponentProps {
   exercise?: Workout;
-  background?: String;
+  background?: string;
   height?: number;
 }
 
 export default function WorkoutCardComponent({
   exercise,
-  height,
-  background,
-}: WorkoutCardComponentProps) {
-  const style = () => {
-    return `h-full rounded-2xl overflow-hidden ${background ?? "bg-black"}`;
-  };
-
-  const styleImage = () => {
-    return `w-full h-full `;
-  };
+}: Readonly<WorkoutCardComponentProps>) {
   const router = useRouter();
+
   return (
     <View className="h-full rounded-2xl overflow-hidden bg-black">
       <ImageBackground

@@ -1,6 +1,3 @@
-import React, { forwardRef } from "react";
-import { View, TouchableOpacity, ViewProps } from "react-native";
-import Text from "./ui/Text";
 import {
   AntDesign,
   Entypo,
@@ -8,6 +5,8 @@ import {
   Ionicons,
   MaterialCommunityIcons,
 } from "@expo/vector-icons";
+import React, { forwardRef } from "react";
+import { TouchableOpacity, View, ViewProps } from "react-native";
 import {
   AntDesignIconNames,
   CommunityIconNames,
@@ -16,6 +15,7 @@ import {
   FontAwesomeIconNames,
   IonIconNames,
 } from "./Icons";
+import Text from "./ui/Text";
 
 export type CheckBoxDirection = "row" | "col";
 

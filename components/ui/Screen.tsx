@@ -1,6 +1,6 @@
+import React from "react";
 import { View, ViewProps } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import React from "react";
 
 export default React.forwardRef<any, ViewProps>(
   ({ children, ...props }, ref): React.ReactElement => {
