@@ -1,4 +1,4 @@
-import Error from "@/app/(utility)/Error";
+import Error from "@/components/Error";
 //@ts-ignore
 import notFoundPict from "@/assets/images/NotFound.png";
 import { NOT_FOUND } from "@/components/Errors";

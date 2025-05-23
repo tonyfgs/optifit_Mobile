@@ -1,4 +1,4 @@
-import Error from "@/app/(utility)/Error";
+import Error from "@/components/Error";
 //@ts-ignore
 import blockedPict from "@/assets/images/Blocked.png";
 import { FEATURE_LOCKED } from "@/components/Errors";

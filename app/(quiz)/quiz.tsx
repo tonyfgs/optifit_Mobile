@@ -31,13 +31,12 @@ import Button from "@/components/ui/Button";
 import Screen from "@/components/ui/Screen";
 import Text from "@/components/ui/Text";
 import { useSession } from "@/ctx";
-import { useRouter } from "expo-router";
+import { router } from "expo-router";
 import React, { useRef, useState } from "react";
 import { View } from "react-native";
 
 export default function Quiz() {
   const { signIn, session } = useSession();
-  const router = useRouter();
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const goalRef = useRef<GoalQuestionRef>(null);
@@ -93,14 +92,14 @@ export default function Quiz() {
       session.healthProblems = [];
 
       session.name = NameRef.current?.getAnswer();
-      session.goals = goalRef.current?.getAnswer();
+      session.goal = goalRef.current?.getAnswer();
       session.sexe = genderRef.current?.getAnswer();
       session.weight = weightRef.current?.getAnswer();
       session.height = heightRef.current?.getAnswer();
       session.age = ageRef.current?.getAnswer();
       session.sportLevel = activityRef.current?.getAnswer();
       session.nbSessionPerWeek = frequencyRef.current?.getAnswer();
-      session.sports = sportRef.current?.getAnswer();
+      session.sport = sportRef.current?.getAnswer();
       session.sleepLevel = sleepRef.current?.getAnswer();
       signIn(session);
     }

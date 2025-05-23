@@ -1,4 +1,4 @@
-import InternalError from "@/components/error/InternalErrorProblem";
+import InternalError from "@/app/(error)/InternalErrorProblem";
 import React from "react";
 import { SafeAreaView, View } from "react-native";
 

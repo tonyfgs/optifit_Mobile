@@ -2,7 +2,7 @@ import LinearProgressBar from "@/components/LinearProgressBar";
 import Screen from "@/components/ui/Screen";
 import { Workout } from "@/model/Workout";
 import { Ionicons } from "@expo/vector-icons";
-import { Router, useRouter } from "expo-router";
+import { router, Router } from "expo-router";
 import * as React from "react";
 import { ImageBackground, Text, TouchableOpacity, View } from "react-native";
 
@@ -15,7 +15,6 @@ type WorkoutPresentationComponentProps = {
 export default function WorkoutPresentationComponent({
   workout,
 }: Readonly<WorkoutPresentationComponentProps>) {
-  const router = useRouter();
   return (
     <ImageBackground
       className="h-full w-full"

@@ -1,11 +1,9 @@
-import { ExerciceAPIService } from "@/api/services/exercice/exercice.service.api";
+import { ExerciceServiceRef } from "@/api/services/exercice/exercice.ref";
 import WorkoutCardComponent from "@/components/WorkoutCardComponent";
 import { Workout } from "@/model/Workout";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { FlatList, Text, TouchableOpacity, View } from "react-native";
-
-const service = new ExerciceAPIService();
 
 export default function ExercicesScreen() {
   const [exercices, setExercices] = useState<Workout[]>([]);
@@ -16,7 +14,7 @@ export default function ExercicesScreen() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const data = await service.getExercices();
+        const data = await ExerciceServiceRef.getExercices();
         setExercices(data);
       } catch (err: any) {
         setError(err.message);
@@ -40,7 +38,7 @@ export default function ExercicesScreen() {
     <View className="p-4">
       <FlatList
         data={exercices}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.id ?? ""}
         renderItem={({ item }) => (
           <TouchableOpacity
             className="p-4 mb-2 bg-gray-800 rounded-lg"

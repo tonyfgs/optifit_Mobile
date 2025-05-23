@@ -1,4 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { router } from "expo-router";
 import { getItemAsync } from "expo-secure-store";
 import apiClient from "../client";
 import { AUTH } from "../endpoints";
@@ -18,7 +19,10 @@ export abstract class AbstractService {
   protected ACCESS_TOKEN_PATH = "access-token";
   protected REFRESH_TOKEN_PATH = "refresh-token";
 
-  protected async request(path: string, options: RequestInit = {}) {
+  protected async request(
+    path: string,
+    options: RequestInit = {}
+  ): Promise<any> {
     const token = await getItemAsync(this.ACCESS_TOKEN_PATH);
     const res = await fetch(`${this.URL}${path}`, {
       ...options,
@@ -28,9 +32,22 @@ export abstract class AbstractService {
       },
     });
 
-    return token && res.status === 401
-      ? await this.tryRefreshToken()
-      : await res.json();
+    switch (res.status) {
+      case 401:
+        await this.tryRefreshToken();
+        return this.request(path, options);
+      case 403:
+        router.replace("/(error)/NotAllowedProblem");
+        return;
+      case 500:
+        router.replace("/(error)/InternalErrorProblem");
+        return;
+      case 503:
+        router.replace("/(error)/BlockedProblem");
+        return;
+      default:
+        return await res.json();
+    }
   }
 
   private async tryRefreshToken(): Promise<boolean> {

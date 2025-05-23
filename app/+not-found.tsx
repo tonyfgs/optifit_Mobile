@@ -1,10 +1,9 @@
-import { Stack, usePathname, useRouter } from "expo-router";
+import { router, Stack, usePathname } from "expo-router";
 import { Button, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function NotFoundScreen() {
   const pathname = usePathname();
-  const router = useRouter();
 
   return (
     <SafeAreaView>

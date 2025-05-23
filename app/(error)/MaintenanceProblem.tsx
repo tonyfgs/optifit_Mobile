@@ -1,4 +1,4 @@
-import Error from "@/app/(utility)/Error";
+import Error from "@/components/Error";
 //@ts-ignore
 import maintenancePict from "@/assets/images/Maintenance.png";
 import { MAINTENANCE } from "@/components/Errors";

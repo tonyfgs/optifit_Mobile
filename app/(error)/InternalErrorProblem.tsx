@@ -1,4 +1,4 @@
-import Error from "@/app/(utility)/Error";
+import Error from "@/components/Error";
 //@ts-ignore
 import internalErrorPict from "@/assets/images/InternalError.png";
 import { INTERNAL_ERROR } from "@/components/Errors";

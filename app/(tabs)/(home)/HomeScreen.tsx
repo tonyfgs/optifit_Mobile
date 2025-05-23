@@ -1,4 +1,4 @@
-import { ExerciceAPIService } from "@/api/services/exercice/exercice.service.api";
+import { ExerciceServiceRef } from "@/api/services/exercice/exercice.ref";
 import ActivitiesComponent from "@/components/ActivitiesComponent";
 import CalendarComponent from "@/components/CalendarComponent";
 import WelcomeComponent from "@/components/WelcomeComponent";
@@ -8,10 +8,9 @@ import { Workout } from "@/model/Workout";
 import React, { useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 
-const service = new ExerciceAPIService();
-
 export default function HomeScreen() {
   const [exercices, setExercices] = useState<Workout[]>([]);
+  const exerciceService = ExerciceServiceRef;
 
   const getRandomNumber = (min: number, max: number) => {
     return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -19,7 +18,7 @@ export default function HomeScreen() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const data = await service.getExercices();
+        const data = await exerciceService.getExercices();
         setExercices(data);
       } catch (err: any) {}
     };

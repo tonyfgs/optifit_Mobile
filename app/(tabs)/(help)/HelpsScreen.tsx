@@ -1,4 +1,4 @@
-import Blocked from "@/components/error/BlockedProblem";
+import Blocked from "@/app/(error)/BlockedProblem";
 import React from "react";
 import { SafeAreaView, View } from "react-native";
 

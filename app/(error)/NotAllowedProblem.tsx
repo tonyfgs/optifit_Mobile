@@ -1,4 +1,4 @@
-import Error from "@/app/(utility)/Error";
+import Error from "@/components/Error";
 //@ts-ignore
 import notAllowedPict from "@/assets/images/NotAllowed.png";
 import { NOT_AUTHORIZED } from "@/components/Errors";

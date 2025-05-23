@@ -1,22 +1,22 @@
-import { ExerciceAPIService } from "@/api/services/exercice/exercice.service.api";
+import { ExerciceServiceRef } from "@/api/services/exercice/exercice.ref";
 import WorkoutPresentationComponent from "@/components/WorkoutPresentationComponent";
+import { Workout } from "@/model/Workout";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
 
-const service = new ExerciceAPIService();
-
 export default function WorkoutScreen() {
   const router = useRouter();
 
-  const [exercices, setExercices] = useState([]);
+  const [exercices, setExercices] = useState<Workout[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const exerciceService = ExerciceServiceRef;
 
   useEffect(() => {
     const loadExercices = async () => {
       try {
-        const data = await service.getExercices();
+        const data = await exerciceService.getExercices();
         setExercices(data);
       } catch (err: any) {
         setError(err.message);
@@ -44,7 +44,7 @@ export default function WorkoutScreen() {
     );
   }
 
-  const workout = exercices[1]; // Choisis l’exercice que tu souhaites afficher
+  const workout = exercices[1];
 
   return (
     <View className="h-full rounded-2xl">

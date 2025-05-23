@@ -1,4 +1,4 @@
-import Error from "@/app/(utility)/Error";
+import Error from "@/components/Error";
 //@ts-ignore
 import noInternetPict from "@/assets/images/NoInternet.png";
 import { NO_INTERNET } from "@/components/Errors";
