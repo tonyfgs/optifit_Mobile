@@ -1,4 +1,4 @@
-import { UserStubService } from "@/api/services/user/user.service.stub";
+import { UserServiceRef } from "@/api/services/service.ref";
 import { useSession } from "@/ctx";
 import { router } from "expo-router";
 import React from "react";
@@ -10,8 +10,6 @@ import FormError from "./FormError";
 import TextInput from "./FormInput";
 import PasswordTextInput from "./SecretTextInput";
 
-const userService = new UserStubService();
-
 export default React.forwardRef<any, ViewProps>(
   ({ ...props }, ref): React.ReactElement => {
     const [email, setEmail] = React.useState("");
@@ -19,6 +17,7 @@ export default React.forwardRef<any, ViewProps>(
     const [error, setError] = React.useState("");
     const [isFormValid, setIsFormValid] = React.useState(true);
     const { signIn } = useSession();
+    const userService = UserServiceRef;
 
     const validateForm = () => {
       setError("");

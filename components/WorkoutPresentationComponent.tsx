@@ -22,7 +22,6 @@ export default function WorkoutPresentationComponent({
     >
       <Screen>
         <View className="flex-col h-full justify-between">
-          {/* Bouton Retour */}
           <View className="mt-5 ml-5">
             <TouchableOpacity
               onPress={() => {

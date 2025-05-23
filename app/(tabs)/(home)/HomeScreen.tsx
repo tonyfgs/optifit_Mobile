@@ -1,4 +1,4 @@
-import { ExerciceServiceRef } from "@/api/services/exercice/exercice.ref";
+import { ExerciceServiceRef } from "@/api/services/service.ref";
 import ActivitiesComponent from "@/components/ActivitiesComponent";
 import CalendarComponent from "@/components/CalendarComponent";
 import WelcomeComponent from "@/components/WelcomeComponent";
@@ -49,7 +49,7 @@ export default function HomeScreen() {
             <Text className="text-orange-500 font-semibold">See All</Text>
           </View>
           <WorkoutCardComponent
-            exercise={exercices[getRandomNumber(0, 3)]}
+            exercise={exercices[getRandomNumber(0, exercices.length - 1)]}
             background="bg-black"
           />
         </View>

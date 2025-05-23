@@ -1,4 +1,4 @@
-import { ExerciceServiceRef } from "@/api/services/exercice/exercice.ref";
+import { ExerciceServiceRef } from "@/api/services/service.ref";
 import WorkoutPresentationComponent from "@/components/WorkoutPresentationComponent";
 import { Workout } from "@/model/Workout";
 import { useRouter } from "expo-router";

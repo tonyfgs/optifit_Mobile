@@ -1,3 +1,3 @@
-export interface IExerciceInterface {
+export interface IExerciceService {
   getExercices(): Promise<any>;
 }

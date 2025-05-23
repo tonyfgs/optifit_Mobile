@@ -1,4 +1,4 @@
-import { ExerciceServiceRef } from "@/api/services/exercice/exercice.ref";
+import { ExerciceServiceRef } from "@/api/services/service.ref";
 import WorkoutCardComponent from "@/components/WorkoutCardComponent";
 import { Workout } from "@/model/Workout";
 import { useRouter } from "expo-router";
@@ -11,10 +11,12 @@ export default function ExercicesScreen() {
   const [error, setError] = useState(null);
   const router = useRouter();
 
+  const exerciceService = ExerciceServiceRef;
+
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const data = await ExerciceServiceRef.getExercices();
+        const data = await exerciceService.getExercices();
         setExercices(data);
       } catch (err: any) {
         setError(err.message);
