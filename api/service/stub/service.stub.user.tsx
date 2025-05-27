@@ -1,7 +1,7 @@
 import { User } from "@/model/User";
-import { IUserService } from "./user.service.interface";
+import { IUserService } from "../interface/service.interface.user";
 
-export class UserStubService implements IUserService {
+export class UserServiceStub implements IUserService {
   private readonly users: User[] = [
     new User({
       name: "Alice",
@@ -81,7 +81,7 @@ export class UserStubService implements IUserService {
       nbSessionPerWeek: 3,
       goal: "Renforcer le dos",
       healthProblems: ["MIGRAINE"],
-      sport: "CARDIO",
+      sport: "FOOTBALL",
       sleepLevel: "BAD",
       sportLevel: "BEGINNER",
       email: "test@6.com",
@@ -113,7 +113,7 @@ export class UserStubService implements IUserService {
       nbSessionPerWeek: 2,
       goal: "Se tonifier",
       healthProblems: [],
-      sport: "RANDO",
+      sport: "HANDBALL",
       sleepLevel: "GOOD",
       sportLevel: "BEGINNER",
       email: "test@8.com",

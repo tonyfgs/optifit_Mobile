@@ -1,4 +1,4 @@
-import { UserServiceRef } from "@/api/services/service.ref";
+import { UserServiceRef } from "@/api/service/service.ref";
 import { useSession } from "@/ctx";
 import { router } from "expo-router";
 import React from "react";

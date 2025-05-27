@@ -1,4 +1,4 @@
-import { ESleepLevel, SleepLevels } from "@/model/enums/Enums";
+import { ESleepLevel, SleepLevels } from "@/enum/enum.sleep-level";
 import React, { useImperativeHandle, useState } from "react";
 import { View } from "react-native";
 import Checkbox from "../CheckBox";
@@ -29,7 +29,7 @@ export default React.forwardRef<SleepQuestionRef, QuestionChildProps>(
             selected = index;
           }
         });
-        return SleepLevels[SleepLevels.length - 1 - selected];
+        return SleepLevels[selected];
       },
     }));
 
@@ -41,12 +41,12 @@ export default React.forwardRef<SleepQuestionRef, QuestionChildProps>(
 
     const data: IData[] = [
       {
-        label: "Excellent",
+        label: "Excellente",
         icon: "smile-circle",
         endText: ">8 heures",
       },
       {
-        label: "Bien",
+        label: "Bonne",
         icon: "smileo",
         endText: "7-8 heures",
       },
@@ -61,7 +61,7 @@ export default React.forwardRef<SleepQuestionRef, QuestionChildProps>(
         endText: "3-4 heures",
       },
       {
-        label: "Insomniaque",
+        label: "Terrible",
         icon: "frown",
         endText: "<2 heures",
       },
@@ -76,7 +76,7 @@ export default React.forwardRef<SleepQuestionRef, QuestionChildProps>(
         <View className="gap-2">
           {data.map((item, index) => (
             <Checkbox
-              key={index}
+              key={item.label}
               label={item.label}
               value={checkedItems[index]}
               onChange={() => handleChange(index)}

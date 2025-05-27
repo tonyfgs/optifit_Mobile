@@ -1,4 +1,4 @@
-import { ESport, Sports } from "@/model/enums/Enums";
+import { ESport, Sports } from "@/enum/enum.sport";
 import React, {
   forwardRef,
   ReactElement,
@@ -68,7 +68,7 @@ export default forwardRef<SportQuestionRef, QuestionChildProps>(
         <View className="flex-row justify-center flex-wrap gap-2">
           {data.map((item, index) => (
             <CheckBox
-              key={index}
+              key={item.label}
               label={item.label}
               value={checkedItems[index]}
               onChange={() => handleChange(index)}

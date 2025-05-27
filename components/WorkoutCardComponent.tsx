@@ -1,5 +1,5 @@
+import { ExerciceDTO } from "@/api/service/dto/dto.training";
 import Text from "@/components/ui/Text";
-import { Workout } from "@/model/Workout";
 import { useWorkoutStore } from "@/store/workoutStore";
 import { AntDesign, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
@@ -7,14 +7,14 @@ import React from "react";
 import { ImageBackground, TouchableOpacity, View } from "react-native";
 
 interface WorkoutCardComponentProps {
-  exercise?: Workout;
+  exercise?: ExerciceDTO;
   background?: string;
   height?: number;
 }
 
 export default function WorkoutCardComponent({
   exercise,
-}: WorkoutCardComponentProps) {
+}: Readonly<WorkoutCardComponentProps>) {
   const router = useRouter();
   return (
     <View className="h-full rounded-2xl overflow-hidden bg-black">
@@ -26,7 +26,7 @@ export default function WorkoutCardComponent({
           <View className="flex-row space-x-4 h-44  items-top justify-center ">
             <View className="flex-row items-top">
               <Text className="text-white text-sm ml-1">
-                {exercise?.duration} min
+                {exercise?.Duration} min
               </Text>
             </View>
             <View className="flex-row justify-center">
@@ -38,20 +38,18 @@ export default function WorkoutCardComponent({
             </View>
             <View className="flex-row">
               <Text className="text-white text-sm ml-1">
-                {exercise?.name} kcal
+                {exercise?.Name} kcal
               </Text>
             </View>
           </View>
         </View>
 
         <View className="absolute bottom-0 left-0 right-0 p-4  bg-opacity-50">
-          <Text className="text-white text-lg font-bold">{exercise?.name}</Text>
-          <Text className="text-gray-300 text-sm">
-            {exercise?.nbRepetitions}
-          </Text>
+          <Text className="text-white text-lg font-bold">{exercise?.Name}</Text>
+          <Text className="text-gray-300 text-sm">{exercise?.NbRep}</Text>
           <View className="flex-row items-center mt-2">
             <Text className="text-white text-xs bg-gray-800 py-1 px-3 rounded-full">
-              {exercise?.name}
+              {exercise?.Name}
             </Text>
           </View>
         </View>

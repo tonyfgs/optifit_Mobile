@@ -3,7 +3,7 @@ import {
   ESleepLevel,
   ESport,
   ESportLevel,
-} from "./enums/Enums";
+} from "../enum/Enums.js";
 
 export class User {
   private _name?: string;

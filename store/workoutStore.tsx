@@ -1,12 +1,12 @@
-import {Workout} from "@/model/Workout";
-import {create} from "zustand/react";
+import { SessionDTO } from "@/api/service/dto/dto.training";
+import { create } from "zustand/react";
 
 type State = {
-    selectedWorkout: Workout | null;
-    setWorkout: (workout: Workout) => void;
+  selectedWorkout: SessionDTO | null;
+  setWorkout: (workout: SessionDTO) => void;
 };
 
 export const useWorkoutStore = create<State>((set) => ({
-    selectedWorkout: null,
-    setWorkout: (workout: Workout) => set({ selectedWorkout: workout }),
+  selectedWorkout: null,
+  setWorkout: (workout: SessionDTO) => set({ selectedWorkout: workout }),
 }));

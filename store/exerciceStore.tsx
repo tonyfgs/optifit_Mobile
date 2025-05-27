@@ -1,14 +1,12 @@
-import {Workout} from "@/model/Workout";
-import {create} from "zustand/react";
-import {Exercice} from "@/model/Exercice";
-
+import { ExerciceDTO } from "@/api/service/dto/dto.training";
+import { create } from "zustand/react";
 
 type State = {
-    selectedExercice: Exercice | null;
-    setExercice: (exercice: Exercice) => void;
-}
+  selectedExercice: ExerciceDTO | null;
+  setExercice: (exercice: ExerciceDTO) => void;
+};
 
 export const useExerciceStore = create<State>((set) => ({
-    selectedExercice: null,
-    setExercice: (exercice: Exercice) => set({ selectedExercice: exercice })
+  selectedExercice: null,
+  setExercice: (exercice: ExerciceDTO) => set({ selectedExercice: exercice }),
 }));

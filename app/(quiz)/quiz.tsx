@@ -103,7 +103,6 @@ export default function Quiz() {
       session.sleepLevel = sleepRef.current?.getAnswer();
       signIn(session);
     }
-
     router.replace("/(tabs)/(home)/HomeScreen");
   }
 

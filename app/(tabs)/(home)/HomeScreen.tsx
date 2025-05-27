@@ -1,24 +1,25 @@
-import { ExerciceServiceRef } from "@/api/services/service.ref";
+import { ExerciceDTO } from "@/api/service/dto/dto.training";
+import { CatalogServiceRef } from "@/api/service/service.ref";
 import ActivitiesComponent from "@/components/ActivitiesComponent";
 import CalendarComponent from "@/components/CalendarComponent";
 import WelcomeComponent from "@/components/WelcomeComponent";
 import WorkoutCardComponent from "@/components/WorkoutCardComponent";
 import Screen from "@/components/ui/Screen";
-import { Workout } from "@/model/Workout";
 import React, { useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 
 export default function HomeScreen() {
-  const [exercices, setExercices] = useState<Workout[]>([]);
-  const exerciceService = ExerciceServiceRef;
+  const [exercices, setExercices] = useState<ExerciceDTO[]>([]);
+  const exerciceService = CatalogServiceRef;
 
   const getRandomNumber = (min: number, max: number) => {
     return Math.floor(Math.random() * (max - min + 1)) + min;
   };
+
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const data = await exerciceService.getExercices();
+        const data = await exerciceService.getAllExercices();
         setExercices(data);
       } catch (err: any) {}
     };

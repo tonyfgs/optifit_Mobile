@@ -85,7 +85,7 @@ export default function ActivitiesComponent() {
         {months.map((item, index) => {
           return (
             <TouchableOpacity
-              key={index}
+              key={item}
               className={`w-16 h-10 flex items-center justify-center rounded-xl ${
                 dateSelected === item
                   ? "bg-orange-500 border-2 border-orange-300"

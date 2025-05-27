@@ -1,9 +1,9 @@
 import { User } from "@/model/User";
 import { setItemAsync } from "expo-secure-store";
-import { AbstractService as AbstractAPIService } from "../abstract.service";
-import { IUserService } from "./user.service.interface";
+import { IUserService } from "../interface/service.interface.user";
+import { AbstractServiceApi } from "./service.api.abstract";
 
-export class UserAPIService extends AbstractAPIService implements IUserService {
+export class UserServiceApi extends AbstractServiceApi implements IUserService {
   async login(email: string, password: string): Promise<User> {
     const body = new URLSearchParams({
       grant_type: "password",

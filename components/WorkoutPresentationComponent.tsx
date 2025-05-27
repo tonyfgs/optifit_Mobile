@@ -1,13 +1,13 @@
+import { ExerciceDTO } from "@/api/service/dto/dto.training";
 import LinearProgressBar from "@/components/LinearProgressBar";
 import Screen from "@/components/ui/Screen";
-import { Workout } from "@/model/Workout";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import * as React from "react";
 import { ImageBackground, Text, TouchableOpacity, View } from "react-native";
 
 type WorkoutPresentationComponentProps = {
-  workout: Workout;
+  workout: ExerciceDTO;
 };
 
 export default function WorkoutPresentationComponent({
@@ -38,16 +38,16 @@ export default function WorkoutPresentationComponent({
 
           <View className="items-center mb-10">
             <Text className="text-white bg-transparent border-2 border-white px-3 py-1 rounded-full text-2xl font-bold">
-              {workout.nbSeries} x {workout.nbRepetitions}
+              {workout.NbSet} x {workout.NbRep}
             </Text>
 
             <Text className="text-white text-4xl font-bold mt-2">
-              {workout.name}
+              {workout.Name}
             </Text>
           </View>
 
           <View className="mb-5">
-            <LinearProgressBar duration={workout.duration} />
+            <LinearProgressBar duration={workout.Duration} />
           </View>
         </View>
       </Screen>
