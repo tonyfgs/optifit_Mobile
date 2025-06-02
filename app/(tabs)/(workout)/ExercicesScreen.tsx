@@ -1,9 +1,9 @@
 import { ExerciceServiceRef } from "@/api/services/service.ref";
 import WorkoutCardComponent from "@/components/WorkoutCardComponent";
 import { Workout } from "@/model/Workout";
-import { useRouter } from "expo-router";
+import {useNavigation, useRouter} from "expo-router";
 import React, { useEffect, useState } from "react";
-import { FlatList, Text, TouchableOpacity, View } from "react-native";
+import {FlatList, SafeAreaView, Text, TouchableOpacity, View} from "react-native";
 
 export default function ExercicesScreen() {
   const [exercices, setExercices] = useState<Workout[]>([]);
@@ -37,24 +37,18 @@ export default function ExercicesScreen() {
   }
 
   return (
-    <View className="p-4">
+    <SafeAreaView>
       <FlatList
         data={exercices}
         keyExtractor={(item) => item.id ?? ""}
         renderItem={({ item }) => (
           <TouchableOpacity
-            className="p-4 mb-2 bg-gray-800 rounded-lg"
-            onPress={() =>
-              router.push({
-                pathname: "/WorkoutScreen",
-                params: { workout: JSON.stringify(item) },
-              })
-            }
+            className="flex-1 m-2"
           >
             <WorkoutCardComponent exercise={item} background={"black"} />
           </TouchableOpacity>
         )}
       />
-    </View>
+    </SafeAreaView>
   );
 }

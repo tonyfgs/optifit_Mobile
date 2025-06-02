@@ -2,14 +2,12 @@ import LinearProgressBar from "@/components/LinearProgressBar";
 import Screen from "@/components/ui/Screen";
 import { Workout } from "@/model/Workout";
 import { Ionicons } from "@expo/vector-icons";
-import { router, Router } from "expo-router";
+import { router } from "expo-router";
 import * as React from "react";
 import { ImageBackground, Text, TouchableOpacity, View } from "react-native";
 
 type WorkoutPresentationComponentProps = {
   workout: Workout;
-  dataExercise: Workout[];
-  router: Router;
 };
 
 export default function WorkoutPresentationComponent({
