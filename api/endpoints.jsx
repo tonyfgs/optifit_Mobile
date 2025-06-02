@@ -4,5 +4,5 @@ export const AUTH = {
 };
 
 export const EXERCICES = {
-  GETALL: "/exercices",
-};
+    GETALL: '/exercices',
+}

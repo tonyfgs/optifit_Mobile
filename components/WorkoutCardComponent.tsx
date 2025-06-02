@@ -1,9 +1,11 @@
-import Text from "@/components/ui/Text";
 import { Workout } from "@/model/Workout";
 import { AntDesign, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React from "react";
-import { ImageBackground, TouchableOpacity, View } from "react-native";
+import Text from "@/components/ui/Text"
+import {ImageBackground, TouchableOpacity, View} from "react-native";
+import {useWorkoutStore} from "@/store/workoutStore";
+import {getState} from "jest-circus";
 
 interface WorkoutCardComponentProps {
   exercise?: Workout;
@@ -11,11 +13,9 @@ interface WorkoutCardComponentProps {
   height?: number;
 }
 
-export default function WorkoutCardComponent({
-  exercise,
-}: Readonly<WorkoutCardComponentProps>) {
-  const router = useRouter();
+export default function WorkoutCardComponent({exercise}: WorkoutCardComponentProps) {
 
+  const router = useRouter();
   return (
     <View className="h-full rounded-2xl overflow-hidden bg-black">
       <ImageBackground
@@ -58,7 +58,10 @@ export default function WorkoutCardComponent({
         <TouchableOpacity
           className="absolute bottom-2 right-4 p-4 rounded-full"
           onPress={() => {
-            router.push("/WorkoutScreen");
+            if (exercise) {
+              useWorkoutStore.getState().setWorkout(exercise);
+            }
+            router.push('/WorkoutDetailScreen');
           }}
         >
           <AntDesign name="play" size={50} color="orange" />

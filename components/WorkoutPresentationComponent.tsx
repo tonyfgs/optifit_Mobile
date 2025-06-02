@@ -25,7 +25,7 @@ export default function WorkoutPresentationComponent({
           <View className="mt-5 ml-5">
             <TouchableOpacity
               onPress={() => {
-                router.replace("/ExercicesScreen");
+                router.back();
               }}
             >
               <Ionicons
