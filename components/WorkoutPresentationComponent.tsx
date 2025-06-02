@@ -8,8 +8,6 @@ import { ImageBackground, Text, TouchableOpacity, View } from "react-native";
 
 type WorkoutPresentationComponentProps = {
   workout: Workout;
-  dataExercise: Workout[];
-  router: Router; // Typage précis recommandé selon ta navigation
 };
 
 export default function WorkoutPresentationComponent({
@@ -23,11 +21,10 @@ export default function WorkoutPresentationComponent({
     >
       <Screen>
         <View className="flex-col h-full justify-between">
-          {/* Bouton Retour */}
           <View className="mt-5 ml-5">
             <TouchableOpacity
               onPress={() => {
-                router.replace("/ExercicesScreen");
+                router.back();
               }}
             >
               <Ionicons
@@ -38,10 +35,8 @@ export default function WorkoutPresentationComponent({
             </TouchableOpacity>
           </View>
 
-          {/* Permet de pousser le reste du contenu vers le bas */}
           <View className="flex-grow" />
 
-          {/* Texte en bas */}
           <View className="items-center mb-10">
             <Text className="text-white bg-transparent border-2 border-white px-3 py-1 rounded-full text-2xl font-bold">
               {workout.nbSeries} x {workout.nbRepetitions}

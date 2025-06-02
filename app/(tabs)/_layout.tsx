@@ -22,7 +22,8 @@ export default function TabBarLayout() {
   }
 
   return (
-    <Tabs
+
+      <Tabs
       screenOptions={{
         headerShown: false,
       }}
@@ -38,7 +39,7 @@ export default function TabBarLayout() {
       />
 
       <Tabs.Screen
-        name="(exercice)"
+        name="(workout)"
         options={{
           tabBarShowLabel: false,
           tabBarIcon: () => (
