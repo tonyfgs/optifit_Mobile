@@ -3,8 +3,8 @@ import { UpdateExerciceDTO } from "../dto/dto.catalog";
 import { DeleteDTO } from "../dto/dto.generic";
 import { ExerciceDTO } from "../dto/dto.training";
 import { ICatalogService } from "../interface/service.interface.catalog";
-import { AbstractServiceApi } from "./service.api.abstract";
-import { ENDPOINTS } from "./service.api.constant";
+import { AbstractServiceApi } from "./common/service.api.abstract";
+import { ENDPOINTS } from "./common/service.api.constant";
 
 export class CatalogServiceApi
   extends AbstractServiceApi

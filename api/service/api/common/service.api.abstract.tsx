@@ -99,7 +99,7 @@ export abstract class AbstractServiceApi {
   private async getRefreshTokenResponse(
     refreshToken: string
   ): Promise<Response> {
-    return await fetch(`${API_URL}/${ENDPOINTS.REFRESH_TOKEN}`, {
+    return await fetch(`${API_URL}/${ENDPOINTS.IDENTITY}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

@@ -6,7 +6,7 @@ import {
   UpdateTrainingDTO,
 } from "../dto/dto.training";
 import { ITrainingService } from "../interface/service.interface.training";
-import { AbstractServiceApi } from "./service.api.abstract";
+import { AbstractServiceApi } from "./common/service.api.abstract";
 
 export class TrainingServiceApi
   extends AbstractServiceApi

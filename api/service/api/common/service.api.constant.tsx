@@ -13,14 +13,9 @@ export const ACCESS_TOKEN_PATH = "access-token";
 export const REFRESH_TOKEN_PATH = "refresh-token";
 
 export const ENDPOINTS = {
-  // User
-  LOGIN: "/login",
-  REFRESH_TOKEN: "/refresh-token",
-
-  // Exercice
+  IDENTITY: "/accounts",
+  USER: "/users",
   CATALOG: "/exercices",
-
-  // Training
   TRAINING: "/trainings",
 };
 
