@@ -1,3 +1,4 @@
+import { UserServiceRef } from "@/api/service/service.ref";
 import React from "react";
 import { View, ViewProps } from "react-native";
 import { isEmail } from "validator";
@@ -14,6 +15,8 @@ export default React.forwardRef<any, ViewProps>(
     const [confirmPassword, setConfirmPassword] = React.useState("");
     const [error, setError] = React.useState("");
     const [isFormValid, setIsFormValid] = React.useState(true);
+
+    const service = UserServiceRef;
 
     const validateForm = () => {
       setError("");
@@ -32,6 +35,7 @@ export default React.forwardRef<any, ViewProps>(
             if (confirmPassword != "") {
               if (confirmPassword == password) {
                 validateForm();
+                service.register(email, password);
               } else {
                 invalidateForm(NOT_MATCHING_PASSWORD);
               }

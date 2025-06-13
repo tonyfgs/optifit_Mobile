@@ -1,4 +1,4 @@
-export const Esport = {
+export const ESport = {
   FOOTBALL: "FOOTBALL",
   BASKETBALL: "BASKETBALL",
   HANDBALL: "HANDBALL",
@@ -12,6 +12,6 @@ export const Esport = {
   NONE: "NONE",
 } as const;
 
-export type ESport = keyof typeof Esport;
+export type ESport = keyof typeof ESport;
 
-export const Sports: ESport[] = Object.values(Esport);
+export const Sports: ESport[] = Object.values(ESport);

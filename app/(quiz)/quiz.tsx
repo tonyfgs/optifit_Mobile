@@ -1,3 +1,5 @@
+import { UpdateUserDTO } from "@/api/service/dto/dto.user";
+import { UserServiceRef } from "@/api/service/service.ref";
 import BackButton from "@/components/BackButton";
 import { toBgColor, toTextColor } from "@/components/Constants";
 import ActivityQuestion, {
@@ -36,6 +38,8 @@ import React, { useRef, useState } from "react";
 import { View } from "react-native";
 
 export default function Quiz() {
+  const userService = UserServiceRef;
+
   const { signIn, session } = useSession();
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -101,6 +105,9 @@ export default function Quiz() {
       session.nbSessionPerWeek = frequencyRef.current?.getAnswer();
       session.sport = sportRef.current?.getAnswer();
       session.sleepLevel = sleepRef.current?.getAnswer();
+
+      userService.updateUser(session as UpdateUserDTO);
+
       signIn(session);
     }
     router.replace("/(tabs)/(home)/HomeScreen");

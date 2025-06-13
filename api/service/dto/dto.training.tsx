@@ -20,6 +20,7 @@ export type SessionDTO = {
   Id: string;
   Name: string;
   Description: string;
+  Day: number;
   Category: ECategory;
   Exercices: ExerciceDTO[];
 };

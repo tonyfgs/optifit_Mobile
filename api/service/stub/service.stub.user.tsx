@@ -1,161 +1,78 @@
-import { User } from "@/model/User";
+import uuid from "react-native-uuid";
+import { UpdateUserDTO, UserDTO } from "../dto/dto.user";
 import { IUserService } from "../interface/service.interface.user";
 
 export class UserServiceStub implements IUserService {
-  private readonly users: User[] = [
-    new User({
-      name: "Alice",
-      age: 28,
-      height: 165,
-      weight: 58,
-      sexe: false,
-      logo: "alice.png",
-      nbSessionPerWeek: 3,
-      goal: "Perdre du poids",
-      healthProblems: [],
-      sport: "YOGA",
-      sleepLevel: "GOOD",
-      sportLevel: "BEGINNER",
-      email: "test@1.com",
-      password: "password1",
-    }),
-    new User({
-      email: "test@2.com",
-      password: "password2",
-    }),
-    new User({
-      name: "Charlie",
-      age: 22,
-      height: 172,
-      weight: 70,
-      sexe: true,
-      logo: "charlie.png",
-      nbSessionPerWeek: 2,
-      goal: "Se remettre en forme",
-      healthProblems: [],
-      sport: "BIKING",
-      sleepLevel: "GOOD",
-      sportLevel: "BEGINNER",
-      email: "test@3.com",
-      password: "password3",
-    }),
-    new User({
-      name: "Diana",
-      age: 31,
-      height: 160,
-      weight: 55,
-      sexe: false,
-      logo: "diana.png",
-      nbSessionPerWeek: 5,
-      goal: "Préparer un marathon",
-      healthProblems: [],
-      sport: "RUNNING",
-      sleepLevel: "GOOD",
-      sportLevel: "VERY_SPORTY",
-      email: "test@4.com",
-      password: "password4",
-    }),
-    new User({
-      name: "Ethan",
-      age: 40,
-      height: 180,
-      weight: 88,
-      sexe: true,
-      logo: "ethan.png",
-      nbSessionPerWeek: 1,
-      goal: "Maintenir sa forme",
-      healthProblems: ["MIGRAINE"],
-      sport: "WALKING",
-      sleepLevel: "BAD",
-      sportLevel: "SPORTY",
-      email: "test@5.com",
-      password: "password5",
-    }),
-    new User({
-      name: "Fiona",
-      age: 26,
-      height: 167,
-      weight: 62,
-      sexe: false,
-      logo: "fiona.png",
-      nbSessionPerWeek: 3,
-      goal: "Renforcer le dos",
-      healthProblems: ["MIGRAINE"],
-      sport: "FOOTBALL",
-      sleepLevel: "BAD",
-      sportLevel: "BEGINNER",
-      email: "test@6.com",
-      password: "password6",
-    }),
-    new User({
-      name: "George",
-      age: 30,
-      height: 185,
-      weight: 90,
-      sexe: true,
-      logo: "george.png",
-      nbSessionPerWeek: 4,
-      goal: "Perdre du gras",
-      healthProblems: [],
-      sport: "BIKING",
-      sleepLevel: "TERRIBLE",
-      sportLevel: "SPORTY",
-      email: "test@7.com",
-      password: "password7",
-    }),
-    new User({
-      name: "Hanna",
-      age: 24,
-      height: 158,
-      weight: 54,
-      sexe: false,
-      logo: "hanna.png",
-      nbSessionPerWeek: 2,
-      goal: "Se tonifier",
-      healthProblems: [],
-      sport: "HANDBALL",
-      sleepLevel: "GOOD",
-      sportLevel: "BEGINNER",
-      email: "test@8.com",
-      password: "password8",
-    }),
-    new User({
-      name: "Ivan",
-      age: 50,
-      height: 175,
-      weight: 95,
-      sexe: true,
-      logo: "ivan.png",
-      nbSessionPerWeek: 1,
-      goal: "Rééducation",
-      healthProblems: ["ARTHROSE"],
-      sport: "WALKING",
-      sleepLevel: "BAD",
-      sportLevel: "BEGINNER",
-      email: "test@9.com",
-      password: "password9",
-    }),
-    new User({
-      name: "Julia",
-      age: 29,
-      height: 170,
-      weight: 60,
-      sexe: false,
-      logo: "julia.png",
-      nbSessionPerWeek: 3,
-      goal: "Rester active",
-      healthProblems: [],
-      sport: "ELSE",
-      sleepLevel: "GOOD",
-      sportLevel: "SPORTY",
-      email: "test@10.com",
-      password: "password10",
-    }),
+  private readonly users: UserDTO[] = [
+    {
+      Id: "1",
+      Name: "Alice",
+      Age: 28,
+      Height: 165,
+      Weight: 58,
+      Sexe: false,
+      ProfilePict: "alice.png",
+      NbSessionPerWeek: 3,
+      Goal: "Perdre du poids",
+      HealthProblems: [],
+      Sport: ["YOGA"],
+      SleepLevel: "GOOD",
+      SportLevel: "BEGINNER",
+      Email: "test@1.com",
+    },
+    { Id: "2", Email: "test@2.com" },
+    {
+      Id: "3",
+      Email: "test@3.com",
+      Name: "Charlie",
+      Age: 22,
+      Height: 172,
+      Weight: 70,
+      Sexe: true,
+      ProfilePict: "charlie.png",
+      NbSessionPerWeek: 2,
+      Goal: "Se remettre en forme",
+      HealthProblems: [],
+      Sport: ["BIKING"],
+      SleepLevel: "GOOD",
+      SportLevel: "BEGINNER",
+    },
+    {
+      Id: "4",
+      Email: "test@4.com",
+      Name: "Diana",
+      Age: 31,
+      Height: 160,
+      Weight: 55,
+      Sexe: false,
+      ProfilePict: "diana.png",
+      NbSessionPerWeek: 5,
+      Goal: "Préparer un marathon",
+      HealthProblems: [],
+      SleepLevel: "GOOD",
+      SportLevel: "VERY_SPORTY",
+    },
+    {
+      Id: "5",
+      Email: "test@5.com",
+      Name: "Ethan",
+      Age: 40,
+      Height: 180,
+      Weight: 88,
+      Sexe: true,
+      ProfilePict: "ethan.png",
+      NbSessionPerWeek: 1,
+      Goal: "Maintenir sa forme",
+      HealthProblems: ["MIGRAINE"],
+      Sport: ["WALKING"],
+      SleepLevel: "BAD",
+      SportLevel: "SPORTY",
+    },
   ];
 
-  async login(email: string, password: string): Promise<User> {
+  async login(email: string, password: string): Promise<UserDTO> {
     const user = this.users.find(
-      (x) => x.email === email && x.password === password
+      (x) => x.Email === email && password === "password"
     );
 
     if (!user) {
@@ -163,5 +80,19 @@ export class UserServiceStub implements IUserService {
     }
 
     return user;
+  }
+
+  register(email: string, password: string): Promise<UserDTO> {
+    const user: UserDTO = {
+      Id: uuid.v4(),
+      Email: email,
+    };
+    this.users.push(user);
+    return Promise.resolve(user);
+  }
+
+  async updateUser(user: UpdateUserDTO) {
+    const index = this.users.findIndex((x) => x.Id === user.Id);
+    this.users[index] = user as UserDTO;
   }
 }

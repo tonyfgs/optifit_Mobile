@@ -4,22 +4,8 @@ import { ESport } from "@/enum/enum.sport";
 import { ESportLevel } from "@/enum/enum.sport-level";
 
 export type UserDTO = {
-  Name: string;
-  Age: number;
-  Weight: number;
-  Height: number;
-  Sexe: boolean; // true = Male, false = Female
-  ProfilePict: string;
-  NbSessionPerWeek: number;
-  Goal: string;
-  SleepLevel: ESleepLevel;
-  SportLevel: ESportLevel;
-  Sport: ESport[];
-  HealthProblems: EHealthProblem[];
-};
-
-export type UpdateUserDTO = {
-  Id?: string;
+  Id: string;
+  Email: string;
   Name?: string;
   Age?: number;
   Weight?: number;
@@ -33,3 +19,22 @@ export type UpdateUserDTO = {
   Sport?: ESport[];
   HealthProblems?: EHealthProblem[];
 };
+
+export type UpdateUserDTO = {
+  Id?: string;
+  Email?: string;
+  Name?: string;
+  Age?: number;
+  Weight?: number;
+  Height?: number;
+  Sexe?: boolean; // true = Male, false = Female
+  ProfilePict?: string;
+  NbSessionPerWeek?: number;
+  Goal?: string;
+  SleepLevel?: ESleepLevel;
+  SportLevel?: ESportLevel;
+  Sport?: ESport[];
+  HealthProblems?: EHealthProblem[];
+};
+
+export type RegisterDTO = {};

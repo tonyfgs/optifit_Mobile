@@ -1,5 +1,7 @@
-import { User } from "@/model/User";
+import { UpdateUserDTO, UserDTO } from "../dto/dto.user";
 
 export interface IUserService {
-  login(email: string, password: string): Promise<User>;
+  register(email: string, password: string): Promise<UserDTO>;
+  login(email: string, password: string): Promise<UserDTO>;
+  updateUser(user: UpdateUserDTO): void;
 }
