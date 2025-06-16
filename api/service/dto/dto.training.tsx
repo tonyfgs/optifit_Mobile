@@ -1,55 +1,86 @@
 import { ECategory } from "@/enum/enum.category";
 import { ETarget } from "@/enum/enum.target";
 
-export type ExerciceDTO = {
-  Id: string;
-  Name: string;
-  Description: string;
-  Target: ETarget;
-  Image: string;
-  Video: string;
-  Duration: number;
-  NbSet: number;
-  RestTime: number;
-  NbRep: number;
-  Weight?: number;
-  Passed: boolean;
-};
-
-export type SessionDTO = {
-  Id: string;
-  Name: string;
-  Description: string;
-  Day: number;
-  Category: ECategory;
-  Exercices: ExerciceDTO[];
-};
-
-export type TrainingDTO = {
-  Id: string;
-  Name: string;
-  Description: string;
-  Sessions: SessionDTO[];
-};
-
-export type CreateSessionDTO = {
-  Name: string;
-  Description: string;
-  Category: ECategory;
-  Exercices: ExerciceDTO[];
-};
-
-export type CreateTrainingDTO = {
-  Name: string;
+export interface ExerciceDTO {
+  id: string;
+  name: string;
   description: string;
-  Category: ECategory;
-  Exercices: ExerciceDTO[];
-};
+  target: ETarget;
+  image: string;
+  video: string;
+  duration: number;
+  nbSet: number;
+  restTime: number;
+  nbRep: number;
+  weight?: number;
+  passed: boolean;
+}
 
-export type UpdateTrainingDTO = {
-  Id: string;
-  Name?: string;
+export interface SessionDTO {
+  id: string;
+  name: string;
+  description: string;
+  day: number;
+  category: ECategory;
+  exercices: ExerciceDTO[];
+}
+
+export interface TrainingDTO {
+  id: string;
+  name: string;
+  description: string;
+  sessions: SessionDTO[];
+}
+
+export interface CreateSessionDTO {
+  name: string;
+  description: string;
+  category: ECategory;
+  exercices: ExerciceDTO[];
+}
+
+export interface CreateTrainingDTO {
+  name: string;
+  description: string;
+  category: ECategory;
+  exercices: ExerciceDTO[];
+}
+
+export interface UpdateTrainingDTO {
+  id: string;
+  name?: string;
   description?: string;
-  Category?: ECategory;
-  Exercices?: ExerciceDTO[];
-};
+  category?: ECategory;
+  exercices?: ExerciceDTO[];
+}
+
+export function getSessionDuration(exercices: ExerciceDTO[]): number {
+  let duration = 0;
+  exercices.forEach((x) => (duration += x.duration));
+
+  return duration;
+}
+
+export function getSessionSets(exercices: ExerciceDTO[]): number {
+  let sets = 0;
+  exercices.forEach((x) => (sets += x.nbSet));
+
+  return sets;
+}
+
+export function getSessionReps(exercices: ExerciceDTO[]): number {
+  let reps = 0;
+  exercices.forEach((x) => (reps += x.nbRep));
+
+  return reps;
+}
+
+export function getTargets(exercices: ExerciceDTO[]): string[] {
+  const targets = new Set<ETarget>();
+
+  exercices.forEach((x) => {
+    targets.add(x.target);
+  });
+
+  return Array.from(targets);
+}

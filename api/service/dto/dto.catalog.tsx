@@ -1,19 +1,19 @@
 import { ETarget } from "@/enum/enum.target";
 
-export type ExerciceTemplateDTO = {
-  Id: string;
-  Name: string;
-  Description: string;
-  Target: ETarget;
-  Image: string;
-  Video: string;
-};
+export interface ExerciceTemplateDTO {
+  id: string;
+  name: string;
+  description: string;
+  target: ETarget;
+  image: string;
+  video: string;
+}
 
-export type UpdateExerciceDTO = {
-  Id: string;
-  Name?: string;
-  Description?: string;
-  Target?: ETarget;
-  Image?: string;
-  Video?: string;
-};
+export interface UpdateExerciceDTO {
+  id: string;
+  name?: string;
+  description?: string;
+  target?: ETarget;
+  image?: string;
+  video?: string;
+}

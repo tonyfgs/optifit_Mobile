@@ -19,7 +19,7 @@ export class CatalogServiceStub
   }
 
   getExercice(id: string): Promise<ExerciceDTO | undefined> {
-    return Promise.resolve(exercices.find((x) => x.Id === id));
+    return Promise.resolve(exercices.find((x) => x.id === id));
   }
 
   addExercice(exercice: ExerciceDTO): Promise<ExerciceDTO> {
@@ -31,7 +31,7 @@ export class CatalogServiceStub
     id: string,
     exercice: UpdateExerciceDTO
   ): Promise<UpdateExerciceDTO | undefined> {
-    const ex = exercices.find((x) => x.Id === id);
+    const ex = exercices.find((x) => x.id === id);
     if (ex != null) {
       Object.entries(exercice).forEach(([key, value]) => {
         if (value !== undefined) {
@@ -45,7 +45,7 @@ export class CatalogServiceStub
 
   deleteExercice(id: string): Promise<DeleteDTO> {
     const dto: DeleteDTO = {
-      Id: id,
+      id: id,
     };
     return Promise.resolve(dto);
   }

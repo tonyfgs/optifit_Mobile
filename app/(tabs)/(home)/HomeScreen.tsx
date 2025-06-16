@@ -1,27 +1,29 @@
-import { ExerciceDTO } from "@/api/service/dto/dto.training";
-import { CatalogServiceRef } from "@/api/service/service.ref";
+import { TrainingDTO } from "@/api/service/dto/dto.training";
+import { TrainingServiceRef } from "@/api/service/service.ref";
 import ActivitiesComponent from "@/components/ActivitiesComponent";
 import CalendarComponent from "@/components/CalendarComponent";
-import WelcomeComponent from "@/components/WelcomeComponent";
-import WorkoutCardComponent from "@/components/WorkoutCardComponent";
+import SessionCardComponent from "@/components/SessionCardComponent";
 import Screen from "@/components/ui/Screen";
+import WelcomeComponent from "@/components/WelcomeComponent";
+import { useTrainingStore } from "@/store/trainingStore";
+import { Link } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 
 export default function HomeScreen() {
-  const [exercices, setExercices] = useState<ExerciceDTO[]>([]);
-  const exerciceService = CatalogServiceRef;
-
-  const getRandomNumber = (min: number, max: number) => {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-  };
+  const [training, setTraining] = useState<TrainingDTO>();
+  const service = TrainingServiceRef;
+  const setTrainingStore = useTrainingStore().setTraining;
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const data = await exerciceService.getAllExercices();
-        setExercices(data);
-      } catch (err: any) {}
+        const fetchedTraining = await service.getTraining("t1");
+        setTraining(fetchedTraining);
+        if (fetchedTraining) setTrainingStore(fetchedTraining);
+      } catch (err: any) {
+        console.log(err);
+      }
     };
 
     fetchData();
@@ -29,36 +31,35 @@ export default function HomeScreen() {
 
   return (
     <ScrollView className="h-full ">
-      <Screen>
+      <Screen className="gap-4">
         <View className="h-1/6 justify-center">
           <WelcomeComponent />
         </View>
 
-        <View className="h-1/6 mt-2">
-          <View className="flex-row justify-between items-center mb-4">
-            <Text className="text-lg font-bold text-black">
-              Fitness Metrics
-            </Text>
-            <Text className="text-orange-500 font-semibold">See All</Text>
+        <View className="gap-2">
+          <View className="flex-row justify-between items-center">
+            <Text className="text-lg font-bold text-black">Métriques</Text>
+            <Text className="text-orange-500 font-semibold">Voir +</Text>
           </View>
           <CalendarComponent />
         </View>
 
-        <View className="h-1/5 mt-8">
-          <View className="flex-row justify-between items-center mb-4">
-            <Text className="text-lg font-bold text-black">Workout</Text>
-            <Text className="text-orange-500 font-semibold">See All</Text>
+        <View className="gap-2">
+          <View className="flex-row justify-between items-center">
+            <Text className="text-lg font-bold text-black">Sessions</Text>
+            <Link href={"/SessionsScreen"}>
+              <Text className="text-orange-500 font-semibold">Voir +</Text>
+            </Link>
           </View>
-          <WorkoutCardComponent
-            exercise={exercices[getRandomNumber(0, exercices.length - 1)]}
-            background="bg-black"
-          />
+          {training ? (
+            <SessionCardComponent session={training.sessions[0]} />
+          ) : null}
         </View>
 
-        <View className="h-1/5 mt-8">
-          <View className="flex-row justify-between items-center mb-4 mt-6 ">
-            <Text className="text-lg font-bold text-black">Activities</Text>
-            <Text className="text-orange-500 font-semibold">See All</Text>
+        <View className="gap-2">
+          <View className="flex-row justify-between items-center">
+            <Text className="text-lg font-bold text-black">Activités</Text>
+            <Text className="text-orange-500 font-semibold">Voir +</Text>
           </View>
           <ActivitiesComponent />
         </View>

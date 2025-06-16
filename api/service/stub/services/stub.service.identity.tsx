@@ -6,7 +6,7 @@ import { identities } from "../data/stub.data.identities";
 export class IdentityServiceStub implements IIdentityService {
   async login(account: AccountDTO): Promise<AccountDTO> {
     const identity = identities.find(
-      (x) => x.Id === account.Id && account.Password === x.Password
+      (x) => x.id === account.id && account.password === x.password
     );
 
     if (!identity) {
@@ -18,8 +18,8 @@ export class IdentityServiceStub implements IIdentityService {
 
   register(account: AccountDTO): Promise<AccountDTO> {
     const identity: AccountDTO = {
-      Id: uuid.v4(),
-      Password: account.Password,
+      id: uuid.v4(),
+      password: account.password,
     };
 
     identities.push(identity);

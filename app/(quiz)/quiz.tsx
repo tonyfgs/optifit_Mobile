@@ -103,7 +103,7 @@ export default function Quiz() {
       session.age = ageRef.current?.getAnswer();
       session.sportLevel = activityRef.current?.getAnswer();
       session.nbSessionPerWeek = frequencyRef.current?.getAnswer();
-      session.sport = sportRef.current?.getAnswer();
+      // session.sport = sportRef.current?.getAnswer();
       session.sleepLevel = sleepRef.current?.getAnswer();
 
       userService.updateUser(session as UpdateUserDTO);

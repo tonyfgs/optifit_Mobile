@@ -1,11 +1,11 @@
 import React from "react";
-import { User } from "./model/User";
+import { UserDTO } from "./api/service/dto/dto.user";
 import { useStorageState } from "./useStorageState";
 
 const AuthContext = React.createContext<{
-  signIn: (user: User) => void;
+  signIn: (user: UserDTO) => void;
   signOut: () => void;
-  session?: User | null;
+  session?: UserDTO | null;
   isLoading: boolean;
 }>({
   signIn: () => null,
@@ -21,13 +21,13 @@ export function useSession() {
 export function SessionProvider(props: Readonly<React.PropsWithChildren>) {
   const [[isLoading, sessionStr], setSessionStr] = useStorageState("session");
 
-  const session = sessionStr ? User.fromJSON(JSON.parse(sessionStr)) : null;
+  const session = sessionStr ? (JSON.parse(sessionStr) as UserDTO) : undefined;
 
   return (
     <AuthContext.Provider
       value={{
-        signIn: (user: User) => {
-          setSessionStr(user.toJSON());
+        signIn: (user: UserDTO) => {
+          setSessionStr(JSON.stringify(user));
         },
         signOut: () => {
           setSessionStr(null);

@@ -1,3 +1,3 @@
-export type DeleteDTO = {
-  Id: string;
-};
+export interface DeleteDTO {
+  id: string;
+}

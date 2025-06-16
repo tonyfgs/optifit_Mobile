@@ -28,7 +28,7 @@ export default function WelcomeComponent() {
               <Text className="text-gray-500 font-semibold ml-4">
                 {formattedDate}
               </Text>
-              <Text className="text-white text-4xl ml-4 mt-0.5">
+              <Text className="text-white text-4xl ml-4 mt-0.5 font-bold">
                 Hello {session?.name} !
               </Text>
             </View>

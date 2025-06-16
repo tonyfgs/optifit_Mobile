@@ -1,4 +1,4 @@
-import { UserServiceRef } from "@/api/service/service.ref";
+import { users } from "@/api/service/stub/data/stub.data.users";
 import { useSession } from "@/ctx";
 import { router } from "expo-router";
 import React from "react";
@@ -17,7 +17,6 @@ export default React.forwardRef<any, ViewProps>(
     const [error, setError] = React.useState("");
     const [isFormValid, setIsFormValid] = React.useState(true);
     const { signIn } = useSession();
-    const userService = UserServiceRef;
 
     const validateForm = () => {
       setError("");
@@ -34,15 +33,8 @@ export default React.forwardRef<any, ViewProps>(
         if (isEmail(email)) {
           if (password != "") {
             validateForm();
-            const user = userService.login(email, password).catch((e) => {
-              invalidateForm("Email ou mot de passe incorrect");
-            });
-            user.then((u) => {
-              if (u) {
-                signIn(u);
-                router.replace("/HomeScreen");
-              }
-            });
+            signIn(users[0]);
+            router.replace("/HomeScreen");
           } else {
             invalidateForm(EMPTY_FIELD);
           }

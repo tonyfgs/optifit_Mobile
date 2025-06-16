@@ -4,7 +4,7 @@ import { CurveType, LineChart } from "react-native-gifted-charts";
 
 export default function ActivitiesComponent() {
   const ref = useRef(null);
-  const [dateSelected, setDateSelected] = useState("1d");
+  const [dateSelected, setDateSelected] = useState("1j");
   const [lineData, setLineData] = useState([
     { value: 4 },
     { value: 14 },
@@ -14,7 +14,7 @@ export default function ActivitiesComponent() {
     { value: 28 },
   ]);
 
-  const months = ["1d", "1w", "1m", "1y", "All"];
+  const months = ["1j", "1s", "1m", "1an", "global"];
   const changeMonthSelected = (ind: number) => {
     const selectedMonth = months[ind];
     setDateSelected(selectedMonth);
@@ -22,7 +22,7 @@ export default function ActivitiesComponent() {
     // Update lineData based on the selected month
     let newData: React.SetStateAction<{ value: number }[]>;
     switch (selectedMonth) {
-      case "1d":
+      case "1j":
         newData = [
           { value: 4 },
           { value: 14 },
@@ -32,7 +32,7 @@ export default function ActivitiesComponent() {
           { value: 28 },
         ];
         break;
-      case "1w":
+      case "1s":
         newData = [
           { value: 8 },
           { value: 14 },
@@ -53,7 +53,7 @@ export default function ActivitiesComponent() {
           { value: 60 },
         ];
         break;
-      case "1y":
+      case "1an":
         newData = [
           { value: 15 },
           { value: 25 },
@@ -63,7 +63,7 @@ export default function ActivitiesComponent() {
           { value: 65 },
         ];
         break;
-      case "All":
+      case "global":
         newData = [
           { value: 5 },
           { value: 15 },

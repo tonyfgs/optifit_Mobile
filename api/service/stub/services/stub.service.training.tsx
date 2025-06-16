@@ -16,7 +16,7 @@ export class TrainingServiceStub implements ITrainingService {
     return Promise.resolve(trainings);
   }
   getTraining(id: string): Promise<TrainingDTO | undefined> {
-    return Promise.resolve(trainings.find((x) => x.Id === id));
+    return Promise.resolve(trainings.find((x) => x.id === id));
   }
   getSession(id: string): Promise<SessionDTO | undefined> {
     throw new Error("Method not implemented.");
