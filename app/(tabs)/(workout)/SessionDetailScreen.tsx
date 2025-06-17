@@ -1,13 +1,15 @@
 import ExerciceCard from "@/components/ExerciceCardComponent";
 import TargetChip from "@/components/TargetChipComponent";
 import Screen from "@/components/ui/Screen";
-import { ETarget } from "@/enum/enum.target";
+import { ETarget } from "@/enums/enum.target";
 import {
+  ExerciceDTO,
   getSessionDuration,
   getSessionReps,
   getSessionSets,
   getTargets,
 } from "@/services/dtos/dto.training";
+import { useExerciceStore } from "@/stores/exerciceStore";
 import { useSessionStore } from "@/stores/sessionStore";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
@@ -30,8 +32,14 @@ function onBack() {
 
 export default function SessionDetailScreen() {
   const session = useSessionStore((s) => s.selectedSession);
+  const setExercice = useExerciceStore((s) => s.setExercice);
 
   const [isModalVisible, setModalVisible] = useState(false);
+
+  function onStartExercice(exercice: ExerciceDTO) {
+    setExercice(exercice);
+    router.replace("/WorkoutScreen");
+  }
 
   return session ? (
     <ImageBackground
@@ -93,7 +101,10 @@ export default function SessionDetailScreen() {
               <Ionicons name="document-text-outline" size={18} color="white" />
             </TouchableOpacity>
 
-            <TouchableOpacity className="bg-orange-500 px-8 py-4 rounded-xl flex-row justify-center items-center gap-2">
+            <TouchableOpacity
+              onPress={() => onStartExercice(session.exercices[0])}
+              className="bg-orange-500 px-8 py-4 rounded-xl flex-row justify-center items-center gap-2"
+            >
               <Text className="text-white font-bold">Lancer</Text>
               <Ionicons name="timer-outline" size={18} color="white" />
             </TouchableOpacity>

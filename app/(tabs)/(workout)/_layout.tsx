@@ -11,6 +11,7 @@ export default function RootoLayout() {
     >
       <Stack.Screen name="SessionsScreen" />
       <Stack.Screen name="SessionDetailScreen" />
+      <Stack.Screen name="WorkoutScreen" />
     </Stack>
   );
 }

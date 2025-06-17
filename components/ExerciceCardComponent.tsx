@@ -1,5 +1,7 @@
 import { ExerciceDTO } from "@/services/dtos/dto.training";
+import { useExerciceStore } from "@/stores/exerciceStore";
 import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 import TargetChip from "./TargetChipComponent";
 
@@ -9,6 +11,13 @@ interface Props {
 }
 
 export default function ExerciceCard({ exercice, pos }: Readonly<Props>) {
+  const setExercice = useExerciceStore((s) => s.setExercice);
+
+  function onStartExercice() {
+    setExercice(exercice);
+    router.replace("/WorkoutScreen");
+  }
+
   return (
     <View className="flex-row justify-between items-center gap-2 bg-gray-100 p-4 rounded-2xl">
       <View className="flex-row items-center gap-3">
@@ -31,11 +40,7 @@ export default function ExerciceCard({ exercice, pos }: Readonly<Props>) {
           </View>
         </View>
       </View>
-      <TouchableOpacity
-        onPress={() => {
-          //   router.push("/(tabs)/(exercice)/ExercicesScreen")
-        }}
-      >
+      <TouchableOpacity onPress={onStartExercice}>
         <Ionicons name="play-circle" size={40} color="#ff7a00" />
       </TouchableOpacity>
     </View>

@@ -12,7 +12,7 @@ export const users: UserDTO[] = [
     nbSessionPerWeek: 3,
     goal: "Perdre du poids",
     healthProblems: [],
-    sport: ["YOGA"],
+    sport: ["BIKING"],
     sleepLevel: "GOOD",
     sportLevel: "BEGINNER",
     email: "test@1.com",

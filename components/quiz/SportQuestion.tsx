@@ -12,6 +12,7 @@ import {
   CommunityIconNames,
   EntypoIconNames,
   FontAwesome6IconNames,
+  IonIconNames,
 } from "../Icons";
 import Question, { QuestionChildProps } from "./Question";
 
@@ -49,17 +50,18 @@ export default forwardRef<SportQuestionRef, QuestionChildProps>(
       antIcon?: AntDesignIconNames;
       entypoIcon?: EntypoIconNames;
       fontAwesomeIcon?: FontAwesome6IconNames;
+      ionIcon?: IonIconNames;
     }
 
     const data: IData[] = [
-      { label: "Course", fontAwesomeIcon: "person-running" },
-      { label: "Marche", fontAwesomeIcon: "person-walking" },
-      { label: "Rando", fontAwesomeIcon: "person-hiking" },
-      { label: "Skate", commIcon: "skateboarding" },
-      { label: "Cyclisme", commIcon: "bike" },
+      { label: "Football", ionIcon: "football" },
       { label: "Basket", fontAwesomeIcon: "basketball" },
-      { label: "Cardio", antIcon: "heart" },
-      { label: "Yoga", commIcon: "yoga" },
+      { label: "Hand", commIcon: "handball" },
+      { label: "Tennis", commIcon: "tennis" },
+      { label: "Marche", fontAwesomeIcon: "person-hiking" },
+      { label: "Course", fontAwesomeIcon: "person-running" },
+      { label: "Skate", commIcon: "skateboarding" },
+      { label: "Biking", fontAwesomeIcon: "person-biking" },
       { label: "Autre", entypoIcon: "dots-three-horizontal" },
     ];
 
@@ -76,6 +78,7 @@ export default forwardRef<SportQuestionRef, QuestionChildProps>(
               communityIcon={item.commIcon}
               antIcon={item.antIcon}
               entypoIcon={item.entypoIcon}
+              IonIcon={item.ionIcon}
               direction="col"
             />
           ))}

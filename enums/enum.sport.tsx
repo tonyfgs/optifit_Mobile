@@ -7,7 +7,6 @@ export const ESport = {
   RUNNING: "RUNNING",
   SKATEBOARD: "SKATEBOARD",
   BIKING: "BIKING",
-  YOGA: "YOGA",
   ELSE: "ELSE",
   NONE: "NONE",
 } as const;
