@@ -1,10 +1,10 @@
 export const ETarget = {
-  CHEST: "CHEST",
-  LEG: "LEG",
-  ARM: "ARM",
-  CARDIO: "CARDIO",
-  BACK: "BACK",
-  NONE: "NONE",
+  Chest: "Chest",
+  Leg: "Leg",
+  Arm: "Arm",
+  Cardio: "Cardio",
+  Back: "Back",
+  None: "None",
 } as const;
 
 export type ETarget = keyof typeof ETarget;
@@ -13,15 +13,15 @@ export const Target: ETarget[] = Object.values(ETarget);
 
 export function ToString(target: ETarget): string {
   switch (target) {
-    case "CHEST":
+    case "Chest":
       return "Torse";
-    case "LEG":
+    case "Leg":
       return "Jambes";
-    case "ARM":
+    case "Arm":
       return "Bras";
-    case "CARDIO":
+    case "Cardio":
       return "Cardio";
-    case "BACK":
+    case "Back":
       return "Dos";
     default:
       return "Aucun";

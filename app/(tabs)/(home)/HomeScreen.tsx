@@ -18,7 +18,7 @@ export default function HomeScreen() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const fetchedTraining = await service.getTraining("t1");
+        const fetchedTraining = (await service.getAllTrainings())[0];
         setTraining(fetchedTraining);
         if (fetchedTraining) setTrainingStore(fetchedTraining);
       } catch (err: any) {

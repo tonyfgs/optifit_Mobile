@@ -12,8 +12,17 @@ export class TrainingServiceApi
   extends AbstractServiceApi
   implements ITrainingService
 {
-  getAllTrainings(): Promise<TrainingDTO[]> {
-    throw new Error("Method not implemented.");
+  async getAllTrainings(): Promise<TrainingDTO[]> {
+    const response = await fetch(
+      "https://trainingsvc.duckdns.org/api/training/trainingprograms"
+    );
+    if (!response.ok) {
+      throw new Error(
+        `Erreur lors du chargement des trainings: ${response.statusText}`
+      );
+    }
+    const data = await response.json();
+    return data as TrainingDTO[];
   }
   getTrainings(spec: ESearchTrainingFilter): Promise<TrainingDTO[]> {
     throw new Error("Method not implemented.");

@@ -27,7 +27,7 @@ export default function ExerciceCard({ exercice, pos }: Readonly<Props>) {
             </Text>
           </View>
           <View className="flex-row">
-            <TargetChip target={exercice.target} />
+            <TargetChip target={exercice.target_Template} />
           </View>
         </View>
       </View>

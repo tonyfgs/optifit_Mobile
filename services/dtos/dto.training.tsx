@@ -1,34 +1,42 @@
 import { ECategory } from "@/enums/enum.category";
+import { EGoal } from "@/enums/enum.goal";
 import { ETarget } from "@/enums/enum.target";
 
 export interface ExerciceDTO {
   id: string;
   name: string;
-  description: string;
-  target: ETarget;
-  image: string;
-  video: string;
+  exerciceTemplateId: string;
   duration: number;
-  nbSet: number;
-  restTime: number;
-  nbRep: number;
-  weight?: number;
-  passed: boolean;
+  nbSets: number;
+  nbReps: number;
+  restingTime: number;
+  weight: number;
+  isDone: boolean;
+  sessionId: string;
+  name_Template: string;
+  description_Template: string;
+  imageUrl_Template: string;
+  videoUrl_Template: string;
+  target_Template: ETarget;
 }
 
 export interface SessionDTO {
   id: string;
   name: string;
-  description: string;
   day: number;
-  category: ECategory;
+  trainingProgramId: string;
   exercices: ExerciceDTO[];
 }
 
 export interface TrainingDTO {
   id: string;
+  lang: string;
   name: string;
-  description: string;
+  weekDuration: number;
+  nbDays: number;
+  ownerId: string;
+  goal: EGoal;
+  difficulty: string;
   sessions: SessionDTO[];
 }
 
@@ -63,14 +71,14 @@ export function getSessionDuration(exercices: ExerciceDTO[]): number {
 
 export function getSessionSets(exercices: ExerciceDTO[]): number {
   let sets = 0;
-  exercices.forEach((x) => (sets += x.nbSet));
+  exercices.forEach((x) => (sets += x.nbSets));
 
   return sets;
 }
 
 export function getSessionReps(exercices: ExerciceDTO[]): number {
   let reps = 0;
-  exercices.forEach((x) => (reps += x.nbRep));
+  exercices.forEach((x) => (reps += x.nbReps));
 
   return reps;
 }
@@ -79,7 +87,7 @@ export function getTargets(exercices: ExerciceDTO[]): string[] {
   const targets = new Set<ETarget>();
 
   exercices.forEach((x) => {
-    targets.add(x.target);
+    targets.add(x.target_Template);
   });
 
   return Array.from(targets);
