@@ -1,5 +1,5 @@
 import React from "react";
-import { UserDTO } from "./api/service/dto/dto.user";
+import { UserDTO } from "./services/dtos/dto.user";
 import { useStorageState } from "./useStorageState";
 
 const AuthContext = React.createContext<{

@@ -1,11 +1,11 @@
-import { TrainingDTO } from "@/api/service/dto/dto.training";
-import { TrainingServiceRef } from "@/api/service/service.ref";
 import ActivitiesComponent from "@/components/ActivitiesComponent";
 import CalendarComponent from "@/components/CalendarComponent";
 import SessionCardComponent from "@/components/SessionCardComponent";
 import Screen from "@/components/ui/Screen";
 import WelcomeComponent from "@/components/WelcomeComponent";
-import { useTrainingStore } from "@/store/trainingStore";
+import { TrainingDTO } from "@/services/dtos/dto.training";
+import { TrainingServiceRef } from "@/services/service.ref";
+import { useTrainingStore } from "@/stores/trainingStore";
 import { Link } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";

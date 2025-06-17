@@ -1,4 +1,4 @@
-import { ESport, Sports } from "@/enum/enum.sport";
+import { ESport, Sports } from "@/enums/enum.sport";
 import React, {
   forwardRef,
   ReactElement,

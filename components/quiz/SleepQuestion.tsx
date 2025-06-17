@@ -1,4 +1,4 @@
-import { ESleepLevel, SleepLevels } from "@/enum/enum.sleep-level";
+import { ESleepLevel, SleepLevels } from "@/enums/enum.sleep-level";
 import React, { useImperativeHandle, useState } from "react";
 import { View } from "react-native";
 import Checkbox from "../CheckBox";

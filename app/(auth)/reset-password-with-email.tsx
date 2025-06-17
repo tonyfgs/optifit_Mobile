@@ -1,7 +1,7 @@
 import BackButton from "@/components/BackButton";
 import { EMPTY_FIELD, INVALID_EMAIL } from "@/components/Errors";
-import FormError from "@/components/form/FormError";
-import TextInput from "@/components/form/FormInput";
+import FormError from "@/components/forms/FormError";
+import TextInput from "@/components/forms/FormInput";
 import CodeSent from "@/components/modals/CodeSent";
 import Button from "@/components/ui/Button";
 import Screen from "@/components/ui/Screen";

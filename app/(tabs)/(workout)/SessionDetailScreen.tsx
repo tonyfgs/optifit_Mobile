@@ -1,14 +1,14 @@
+import ExerciceCard from "@/components/ExerciceCardComponent";
+import TargetChip from "@/components/TargetChipComponent";
+import Screen from "@/components/ui/Screen";
+import { ETarget } from "@/enum/enum.target";
 import {
   getSessionDuration,
   getSessionReps,
   getSessionSets,
   getTargets,
-} from "@/api/service/dto/dto.training";
-import ExerciceCard from "@/components/ExerciceCardComponent";
-import TargetChip from "@/components/TargetChipComponent";
-import Screen from "@/components/ui/Screen";
-import { ETarget } from "@/enum/enum.target";
-import { useSessionStore } from "@/store/sessionStore";
+} from "@/services/dtos/dto.training";
+import { useSessionStore } from "@/stores/sessionStore";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React, { useState } from "react";

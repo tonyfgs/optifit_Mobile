@@ -1,5 +1,3 @@
-import { UpdateUserDTO } from "@/api/service/dto/dto.user";
-import { UserServiceRef } from "@/api/service/service.ref";
 import BackButton from "@/components/BackButton";
 import { toBgColor, toTextColor } from "@/components/Constants";
 import ActivityQuestion, {
@@ -33,6 +31,8 @@ import Button from "@/components/ui/Button";
 import Screen from "@/components/ui/Screen";
 import Text from "@/components/ui/Text";
 import { useSession } from "@/ctx";
+import { UpdateUserDTO } from "@/services/dtos/dto.user";
+import { UserServiceRef } from "@/services/service.ref";
 import { router } from "expo-router";
 import React, { useRef, useState } from "react";
 import { View } from "react-native";

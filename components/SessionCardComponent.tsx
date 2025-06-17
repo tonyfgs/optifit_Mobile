@@ -1,13 +1,13 @@
+import Text from "@/components/ui/Text";
+import { ETarget } from "@/enums/enum.target";
 import {
   getSessionDuration,
   getSessionReps,
   getSessionSets,
   getTargets,
   SessionDTO,
-} from "@/api/service/dto/dto.training";
-import Text from "@/components/ui/Text";
-import { ETarget } from "@/enum/enum.target";
-import { useSessionStore } from "@/store/sessionStore";
+} from "@/services/dtos/dto.training";
+import { useSessionStore } from "@/stores/sessionStore";
 import { AntDesign } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React from "react";

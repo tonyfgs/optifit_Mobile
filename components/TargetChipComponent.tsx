@@ -1,4 +1,4 @@
-import { ETarget, ToString } from "@/enum/enum.target";
+import { ETarget, ToString } from "@/enums/enum.target";
 import Text from "./ui/Text";
 
 interface Props {

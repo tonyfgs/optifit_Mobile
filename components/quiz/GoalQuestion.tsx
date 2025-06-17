@@ -1,4 +1,4 @@
-import { EGoal, Goals } from "@/enum/enum.goal";
+import { EGoal, Goals } from "@/enums/enum.goal";
 import React, {
   forwardRef,
   ReactElement,

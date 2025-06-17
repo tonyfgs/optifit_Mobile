@@ -1,5 +1,5 @@
-import { isQuizDone } from "@/api/service/dto/dto.user";
 import { useSession } from "@/ctx";
+import { isQuizDone } from "@/services/dtos/dto.user";
 import { AntDesign, Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { Redirect, Tabs } from "expo-router";
 import React from "react";

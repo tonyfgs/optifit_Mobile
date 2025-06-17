@@ -1,7 +1,7 @@
 import SessionCardComponent from "@/components/SessionCardComponent";
 import Screen from "@/components/ui/Screen";
 import Text from "@/components/ui/Text";
-import { useTrainingStore } from "@/store/trainingStore";
+import { useTrainingStore } from "@/stores/trainingStore";
 import React from "react";
 import { View } from "react-native";
 

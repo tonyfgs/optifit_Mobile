@@ -1,4 +1,4 @@
-import { ExerciceDTO } from "@/api/service/dto/dto.training";
+import { ExerciceDTO } from "@/services/dtos/dto.training";
 import { Ionicons } from "@expo/vector-icons";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 import TargetChip from "./TargetChipComponent";
@@ -22,7 +22,9 @@ export default function ExerciceCard({ exercice, pos }: Readonly<Props>) {
           </Text>
           <View className="flex-row gap-1">
             <Ionicons name="time-outline" size={14} color="gray" />
-            <Text className="text-gray-500 text-xs">{exercice.duration}</Text>
+            <Text className="text-gray-500 text-xs">
+              {exercice.duration} min
+            </Text>
           </View>
           <View className="flex-row">
             <TargetChip target={exercice.target} />

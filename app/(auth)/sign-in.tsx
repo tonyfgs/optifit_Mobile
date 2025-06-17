@@ -1,4 +1,4 @@
-import SigninForm from "@/components/form/SigninForm";
+import SigninForm from "@/components/forms/SigninForm";
 import Screen from "@/components/ui/Screen";
 import Text from "@/components/ui/Text";
 import { Link } from "expo-router";
