@@ -1,14 +1,14 @@
+import BackButton from "@/components/BackButton";
 import LinearProgressBar from "@/components/LinearProgressBar";
 import Screen from "@/components/ui/Screen";
 import Text from "@/components/ui/Text";
-import { useExerciceStore } from "@/stores/exerciceStore";
-import { Ionicons } from "@expo/vector-icons";
+import { useTrainingStore } from "@/stores/training.store";
 import { router } from "expo-router";
 import React from "react";
-import { ImageBackground, TouchableOpacity, View } from "react-native";
+import { ImageBackground, View } from "react-native";
 
 export default function WorkoutScreen() {
-  const exercice = useExerciceStore().selectedExercice;
+  const exercice = useTrainingStore((s) => s.getCurrentExercice());
 
   return exercice != null ? (
     <ImageBackground
@@ -17,18 +17,11 @@ export default function WorkoutScreen() {
       blurRadius={3}
     >
       <Screen className="justify-between">
-        <TouchableOpacity
-          className="self-start justify-self-start place-self-start"
+        <BackButton
           onPress={() => {
             router.replace("/SessionDetailScreen");
           }}
-        >
-          <Ionicons
-            name="chevron-back-circle-outline"
-            size={50}
-            color="white"
-          />
-        </TouchableOpacity>
+        />
         <View className="items-center gap-12">
           <Text size="4xl" weight="bold" color="white" position="center">
             {exercice.name}
@@ -51,10 +44,10 @@ export default function WorkoutScreen() {
               position="center"
               className="border-2 border-white px-3 py-1 rounded-full"
             >
-              {exercice.restingTime} s de repos entre chaque série
+              {exercice.restingTime}s de repos entre chaque série
             </Text>
           </View>
-          <LinearProgressBar duration={exercice.duration} />
+          <LinearProgressBar duration={exercice.restingTime} />
         </View>
       </Screen>
     </ImageBackground>

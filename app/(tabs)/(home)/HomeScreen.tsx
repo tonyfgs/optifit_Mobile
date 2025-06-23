@@ -5,7 +5,7 @@ import Screen from "@/components/ui/Screen";
 import WelcomeComponent from "@/components/WelcomeComponent";
 import { TrainingDTO } from "@/services/dtos/dto.training";
 import { TrainingServiceRef } from "@/services/service.ref";
-import { useTrainingStore } from "@/stores/trainingStore";
+import { useTrainingStore } from "@/stores/training.store";
 import { Link } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
@@ -13,14 +13,16 @@ import { ScrollView, Text, View } from "react-native";
 export default function HomeScreen() {
   const [training, setTraining] = useState<TrainingDTO>();
   const service = TrainingServiceRef;
-  const setTrainingStore = useTrainingStore().setTraining;
+  const saveTraining = useTrainingStore().setTraining;
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const fetchedTraining = (await service.getAllTrainings())[0];
+        const fetchedTraining = await service.getTraining(
+          "54c0a9eb-8981-4935-87e8-11792e324d4d"
+        );
         setTraining(fetchedTraining);
-        if (fetchedTraining) setTrainingStore(fetchedTraining);
+        if (fetchedTraining) saveTraining(fetchedTraining);
       } catch (err: any) {
         console.log(err);
       }
@@ -52,7 +54,11 @@ export default function HomeScreen() {
             </Link>
           </View>
           {training ? (
-            <SessionCardComponent session={training.sessions[0]} />
+            <SessionCardComponent
+              session={training.sessions[0]}
+              pos={0}
+              canStart
+            />
           ) : null}
         </View>
 

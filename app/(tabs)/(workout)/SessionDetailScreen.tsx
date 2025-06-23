@@ -1,16 +1,15 @@
+import BackButton from "@/components/BackButton";
 import ExerciceCard from "@/components/ExerciceCardComponent";
 import TargetChip from "@/components/TargetChipComponent";
 import Screen from "@/components/ui/Screen";
 import { ETarget } from "@/enums/enum.target";
 import {
-  ExerciceDTO,
   getSessionDuration,
   getSessionReps,
   getSessionSets,
   getTargets,
 } from "@/services/dtos/dto.training";
-import { useExerciceStore } from "@/stores/exerciceStore";
-import { useSessionStore } from "@/stores/sessionStore";
+import { useTrainingStore } from "@/stores/training.store";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React, { useState } from "react";
@@ -31,14 +30,18 @@ function onBack() {
 }
 
 export default function SessionDetailScreen() {
-  const session = useSessionStore((s) => s.selectedSession);
-  const setExercice = useExerciceStore((s) => s.setExercice);
+  const session = useTrainingStore.getState().getCurrentSession();
+  const setCurrentExercicePos = useTrainingStore(
+    (state) => state.setCurrentExercicePos
+  );
 
   const [isModalVisible, setModalVisible] = useState(false);
 
-  function onStartExercice(exercice: ExerciceDTO) {
-    setExercice(exercice);
-    router.replace("/WorkoutScreen");
+  function onStartExercice() {
+    if (session) {
+      setCurrentExercicePos(0);
+      router.replace("/WorkoutScreen");
+    }
   }
 
   return session ? (
@@ -48,13 +51,8 @@ export default function SessionDetailScreen() {
       imageStyle={{ resizeMode: "cover" }}
       blurRadius={2}
     >
-      <Screen className="flex-1 justify-center items-center">
-        <TouchableOpacity
-          onPress={onBack}
-          className="pt-4 rounded-full self-start"
-        >
-          <Ionicons name="chevron-back" size={30} color="white" />
-        </TouchableOpacity>
+      <Screen className="flex-1 justify-center">
+        <BackButton onPress={onBack} className="border-[1px] border-white" />
         <View className="flex-1 justify-center items-center gap-12">
           <View className="gap-4">
             <Text className="text-white text-4xl font-extrabold text-center">
@@ -100,9 +98,8 @@ export default function SessionDetailScreen() {
               <Text className="text-white">Détails</Text>
               <Ionicons name="document-text-outline" size={18} color="white" />
             </TouchableOpacity>
-
             <TouchableOpacity
-              onPress={() => onStartExercice(session.exercices[0])}
+              onPress={onStartExercice}
               className="bg-orange-500 px-8 py-4 rounded-xl flex-row justify-center items-center gap-2"
             >
               <Text className="text-white font-bold">Lancer</Text>
@@ -142,6 +139,7 @@ export default function SessionDetailScreen() {
                       key={exercice.id}
                       exercice={exercice}
                       pos={index}
+                      canStart
                     />
                   ))}
                 </View>

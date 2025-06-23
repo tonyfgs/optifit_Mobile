@@ -2,18 +2,15 @@ import { setItemAsync } from "expo-secure-store";
 import { AccountDTO } from "../dtos/dto.identity";
 import { IIdentityService } from "../interfaces/service.interface.identity";
 import { AbstractServiceApi } from "./commons/service.api.abstract";
-import {
-  ACCESS_TOKEN_PATH,
-  ENDPOINTS,
-  REFRESH_TOKEN_PATH,
-} from "./commons/service.api.constant";
 
 export class IdentityServiceApi
   extends AbstractServiceApi
   implements IIdentityService
 {
+  private readonly URL = "https://identitysvc.duckdns.org";
+
   async register(account: AccountDTO): Promise<AccountDTO> {
-    const data = await this.request(`${ENDPOINTS.IDENTITY}`, {
+    const data = await this.request(`${URL}`, {
       method: "POST",
       body: account,
     });
@@ -21,7 +18,7 @@ export class IdentityServiceApi
   }
 
   async login(account: AccountDTO): Promise<AccountDTO> {
-    const data = await this.request(`${ENDPOINTS.IDENTITY}`, {
+    const data = await this.request(`${URL}`, {
       method: "GET",
       body: account,
     });
@@ -29,8 +26,8 @@ export class IdentityServiceApi
     if (!data.ok) throw new Error(`Auth failed: ${data.status}`);
     const json = await data.json();
 
-    await setItemAsync(ACCESS_TOKEN_PATH, json.access_token);
-    await setItemAsync(REFRESH_TOKEN_PATH, json.refresh_token);
+    await setItemAsync(this.ACCESS_TOKEN_PATH, json.access_token);
+    await setItemAsync(this.REFRESH_TOKEN_PATH, json.refresh_token);
 
     return json;
   }

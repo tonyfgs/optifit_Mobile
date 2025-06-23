@@ -7,9 +7,9 @@ import {
   getTargets,
   SessionDTO,
 } from "@/services/dtos/dto.training";
-import { useSessionStore } from "@/stores/sessionStore";
+import { useTrainingStore } from "@/stores/training.store";
 import { AntDesign } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
+import { router } from "expo-router";
 import React from "react";
 import {
   ImageBackground,
@@ -21,13 +21,24 @@ import TargetChip from "./TargetChipComponent";
 
 interface SessionCardComponentProps extends ViewProps {
   session: SessionDTO;
+  pos: number;
+  canStart?: boolean;
 }
 
 export default function SessionCardComponent({
   session,
-  className,
+  pos,
+  canStart,
 }: Readonly<SessionCardComponentProps>) {
-  const router = useRouter();
+  const setCurrentSession = useTrainingStore((s) => s.setCurrentSessionPos);
+
+  function onPress() {
+    if (canStart) {
+      setCurrentSession(pos);
+      router.push("/SessionDetailScreen");
+    }
+  }
+
   return (
     <View className={"rounded-2xl bg-black"}>
       <ImageBackground
@@ -60,16 +71,11 @@ export default function SessionCardComponent({
                 ))}
               </View>
             </View>
-
-            <TouchableOpacity
-              className="rounded-full"
-              onPress={() => {
-                useSessionStore.getState().setSession(session);
-                router.push("/SessionDetailScreen");
-              }}
-            >
-              <AntDesign name="play" size={50} color="orange" />
-            </TouchableOpacity>
+            {canStart ? (
+              <TouchableOpacity className="rounded-full" onPress={onPress}>
+                <AntDesign name="play" size={50} color="orange" />
+              </TouchableOpacity>
+            ) : null}
           </View>
         </View>
       </ImageBackground>

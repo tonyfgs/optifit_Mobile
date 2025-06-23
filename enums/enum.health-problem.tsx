@@ -1,6 +1,9 @@
 export const EHealthProblem = {
-  ARTHROSE: "ARTHROSE",
+  ARTHROSIS: "ARTHROSIS",
   MIGRAINE: "MIGRAINE",
+  BACK_PAIN: "BACK_PAIN",
+  ASTHMA: "ASTHMA",
+  DIABETES: "DIABETES",
   NONE: "NONE",
 } as const;
 

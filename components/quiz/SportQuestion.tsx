@@ -24,7 +24,7 @@ export default forwardRef<SportQuestionRef, QuestionChildProps>(
   (props, ref): ReactElement => {
     const [checkedItems, setCheckedItems] = useState([
       true,
-      ...Array(8).fill(false),
+      ...Array(9).fill(false),
     ]);
 
     const handleChange = (index: number) => {
@@ -62,6 +62,7 @@ export default forwardRef<SportQuestionRef, QuestionChildProps>(
       { label: "Course", fontAwesomeIcon: "person-running" },
       { label: "Skate", commIcon: "skateboarding" },
       { label: "Biking", fontAwesomeIcon: "person-biking" },
+      { label: "Yoga", commIcon: "yoga" },
       { label: "Autre", entypoIcon: "dots-three-horizontal" },
     ];
 

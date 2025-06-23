@@ -2,14 +2,6 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { getItemAsync } from "expo-secure-store";
 import apiClient from "./service.api.client";
-import {
-  ACCESS_TOKEN_PATH,
-  API_URL,
-  CLIENT_ID,
-  CLIENT_SECRET,
-  ENDPOINTS,
-  REFRESH_TOKEN_PATH,
-} from "./service.api.constant";
 
 type RequestOption = {
   method?: string;
@@ -18,8 +10,17 @@ type RequestOption = {
 };
 
 export abstract class AbstractServiceApi {
+  private readonly CLIENT_ID = "mobile-app";
+  private readonly CLIENT_SECRET = "super-secret";
+
+  private readonly SCOPES =
+    "openid profile training.generate training.read offline_access";
+
+  protected readonly ACCESS_TOKEN_PATH = "access-token";
+  protected readonly REFRESH_TOKEN_PATH = "refresh-token";
+
   protected async request(path: string, options?: RequestOption): Promise<any> {
-    const token = await getItemAsync(ACCESS_TOKEN_PATH);
+    const token = await getItemAsync(this.ACCESS_TOKEN_PATH);
     const headers = this.buildHeaders(token, options?.headers);
 
     const fetchOptions: RequestInit = {
@@ -31,7 +32,7 @@ export abstract class AbstractServiceApi {
       fetchOptions.body = JSON.stringify(options.body);
     }
 
-    const res = await fetch(`${API_URL}${path}`, fetchOptions);
+    const res = await fetch(`${"tmp"}${path}`, fetchOptions);
 
     return await this.checkStatus(path, res, options);
   }
@@ -72,7 +73,7 @@ export abstract class AbstractServiceApi {
 
   private async tryRefreshToken(): Promise<boolean> {
     try {
-      const refreshToken = await AsyncStorage.getItem(REFRESH_TOKEN_PATH);
+      const refreshToken = await AsyncStorage.getItem(this.REFRESH_TOKEN_PATH);
 
       if (!refreshToken) return false;
 
@@ -83,8 +84,8 @@ export abstract class AbstractServiceApi {
       const { accessToken, refreshToken: newRefreshToken } =
         await response.json();
 
-      await AsyncStorage.setItem(ACCESS_TOKEN_PATH, accessToken);
-      await AsyncStorage.setItem(REFRESH_TOKEN_PATH, newRefreshToken);
+      await AsyncStorage.setItem(this.ACCESS_TOKEN_PATH, accessToken);
+      await AsyncStorage.setItem(this.REFRESH_TOKEN_PATH, newRefreshToken);
 
       apiClient.defaults.headers.common[
         "Authorization"
@@ -92,6 +93,7 @@ export abstract class AbstractServiceApi {
 
       return true;
     } catch (e) {
+      console.log(e);
       return false;
     }
   }
@@ -99,11 +101,13 @@ export abstract class AbstractServiceApi {
   private async getRefreshTokenResponse(
     refreshToken: string
   ): Promise<Response> {
-    return await fetch(`${API_URL}/${ENDPOINTS.IDENTITY}`, {
+    return await fetch(`${"tmp"}/${"tmp"}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Basic ${btoa(`${CLIENT_ID}:${CLIENT_SECRET}`)}`,
+        Authorization: `Basic ${btoa(
+          `${this.CLIENT_ID}:${this.CLIENT_SECRET}`
+        )}`,
       },
       body: JSON.stringify({ refresh_token: refreshToken }),
     });

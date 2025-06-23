@@ -1,5 +1,5 @@
 import { ExerciceDTO } from "@/services/dtos/dto.training";
-import { useExerciceStore } from "@/stores/exerciceStore";
+import { useTrainingStore } from "@/stores/training.store";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { Image, Text, TouchableOpacity, View } from "react-native";
@@ -8,14 +8,21 @@ import TargetChip from "./TargetChipComponent";
 interface Props {
   exercice: ExerciceDTO;
   pos: number;
+  canStart?: boolean;
 }
 
-export default function ExerciceCard({ exercice, pos }: Readonly<Props>) {
-  const setExercice = useExerciceStore((s) => s.setExercice);
+export default function ExerciceCard({
+  exercice,
+  pos,
+  canStart,
+}: Readonly<Props>) {
+  const setCurrentExercice = useTrainingStore((s) => s.setCurrentExercicePos);
 
   function onStartExercice() {
-    setExercice(exercice);
-    router.replace("/WorkoutScreen");
+    if (canStart) {
+      setCurrentExercice(pos);
+      router.replace("/WorkoutScreen");
+    }
   }
 
   return (
@@ -40,9 +47,11 @@ export default function ExerciceCard({ exercice, pos }: Readonly<Props>) {
           </View>
         </View>
       </View>
-      <TouchableOpacity onPress={onStartExercice}>
-        <Ionicons name="play-circle" size={40} color="#ff7a00" />
-      </TouchableOpacity>
+      {canStart ? (
+        <TouchableOpacity onPress={onStartExercice}>
+          <Ionicons name="play-circle" size={40} color="#ff7a00" />
+        </TouchableOpacity>
+      ) : null}
     </View>
   );
 }
