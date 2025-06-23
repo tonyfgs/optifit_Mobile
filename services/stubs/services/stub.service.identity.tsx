@@ -1,12 +1,14 @@
-import uuid from "react-native-uuid";
-import { AccountDTO } from "../../dtos/dto.identity";
+import { LoginDTO, RegisterDTO } from "@/services/dtos/dto.identity";
+import { UserDTO } from "@/services/dtos/dto.user";
+import { v4 } from "react-native-uuid/dist/v4";
 import { IIdentityService } from "../../interfaces/service.interface.identity";
 import { identities } from "../data/stub.data.identities";
+import { users } from "../data/stub.data.users";
 
 export class IdentityServiceStub implements IIdentityService {
-  async login(account: AccountDTO): Promise<AccountDTO> {
+  async login(account: LoginDTO): Promise<UserDTO> {
     const identity = identities.find(
-      (x) => x.id === account.id && account.password === x.password
+      (x) => x.email === account.email && account.password === x.password
     );
 
     if (!identity) {
@@ -16,13 +18,15 @@ export class IdentityServiceStub implements IIdentityService {
     return identity;
   }
 
-  register(account: AccountDTO): Promise<AccountDTO> {
-    const identity: AccountDTO = {
-      id: uuid.v4(),
-      password: account.password,
-    };
+  register(account: RegisterDTO): Promise<boolean> {
+    if (users.find((x) => x.email === account.email))
+      throw new Error("Already registered");
 
-    identities.push(identity);
-    return Promise.resolve(identity);
+    users.push({
+      id: v4(),
+      email: account.email,
+    });
+
+    return Promise.resolve(true);
   }
 }

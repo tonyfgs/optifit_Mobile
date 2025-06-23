@@ -5,7 +5,7 @@ import Question, { QuestionChildProps } from "./Question";
 
 //@ts-ignore
 import WheelChair from "@/assets/images/wheelchair.png";
-import { EHealthProblem } from "@/model/enums/Enums";
+import { EHealthProblem } from "@/enums/enum.health-problem";
 
 export default React.forwardRef<any, QuestionChildProps>(
   ({ ...props }, ref) => {
@@ -17,8 +17,12 @@ export default React.forwardRef<any, QuestionChildProps>(
     };
 
     const data: DataItem[] = [
-      { label: "Arthrose", value: "ARTHROSE" },
+      { label: "Arthrose", value: "ARTHROSIS" },
       { label: "Migraine", value: "MIGRAINE" },
+      { label: "Mal de dos", value: "BACK_PAIN" },
+      { label: "Asthme", value: "ASTHMA" },
+      { label: "Diabete", value: "DIABETES" },
+      { label: "Aucun", value: "NONE" },
     ];
 
     const renderItem = (item: { label: string }) => {

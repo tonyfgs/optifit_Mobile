@@ -12,13 +12,13 @@ export default function WelcomeComponent() {
   const { session } = useSession();
 
   return (
-    <View className="rounded-2xl overflow-hidden shadow-lg h-full bg-black justify-center">
+    <View className="rounded-2xl overflow-hidden shadow-lg h-full bg-black justify-center p-4">
       <ImageBackground
         source={require("assets/images/black-back.png")}
         className="w-full h-full justify-center"
       >
         <View className="flex-row items-center justify-between">
-          <View className="flex-row items-center  w-full">
+          <View className="flex-row items-center w-full">
             <Image
               className="h-16 w-16 rounded-2xl"
               source={require("assets/images/sigma-profile.jpeg")}
@@ -28,7 +28,7 @@ export default function WelcomeComponent() {
               <Text className="text-gray-500 font-semibold ml-4">
                 {formattedDate}
               </Text>
-              <Text className="text-white text-4xl ml-4 mt-0.5 font-bold">
+              <Text className="text-white text-3xl ml-4 mt-0.5 font-bold">
                 Hello {session?.name} !
               </Text>
             </View>

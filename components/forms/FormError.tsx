@@ -20,7 +20,7 @@ export default React.forwardRef<any, Props>(
     return (
       <View className={buildClassName()} {...ref}>
         <MaterialIcons name="error" size={24} color={"red"} />
-        <Text position="center" weight="bold" {...props} />
+        <Text weight="bold" {...props} />
       </View>
     );
   }
