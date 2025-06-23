@@ -1,14 +1,13 @@
-import {SafeAreaView, Text, View} from "react-native";
+import Blocked from "@/app/(error)/BlockedProblem";
 import React from "react";
-import Blocked from "@/components/error/BlockedProblem";
+import { SafeAreaView, View } from "react-native";
 
 export default function HelpsScreen() {
-    return (
-        <SafeAreaView>
-            <View>
-                <Blocked/>
-            </View>
-        </SafeAreaView>
-
-    );
+  return (
+    <SafeAreaView>
+      <View>
+        <Blocked />
+      </View>
+    </SafeAreaView>
+  );
 }

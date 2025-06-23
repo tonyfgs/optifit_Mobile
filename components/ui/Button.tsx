@@ -1,9 +1,9 @@
+import { AntDesign } from "@expo/vector-icons";
 import React from "react";
 import { TouchableOpacity, TouchableOpacityProps, View } from "react-native";
-import CustomText from "./Text";
-import { AntDesign } from "@expo/vector-icons";
-import { AntDesignIconNames } from "../Icons";
 import { Size } from "../Constants";
+import { AntDesignIconNames } from "../Icons";
+import CustomText from "./Text";
 
 export type ButtonStyle = "default" | "outline" | "secondary";
 
@@ -11,7 +11,6 @@ export type ButtonStyle = "default" | "outline" | "secondary";
 export interface ButtonProps extends TouchableOpacityProps {
   size?: Size;
   style?: ButtonStyle;
-  insideClassName?: string;
   beforeIcon?: AntDesignIconNames;
   afterIcon?: AntDesignIconNames;
 }
@@ -25,7 +24,6 @@ export default React.forwardRef<any, ButtonProps>(
       afterIcon,
       onPress,
       className,
-      insideClassName,
       children,
       ...props
     },

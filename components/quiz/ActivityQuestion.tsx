@@ -1,4 +1,4 @@
-import { ESportLevel, SportLevels } from "@/model/enums/Enums";
+import { ESportLevel, SportLevels } from "@/enums/enum.sport-level";
 import React, { useImperativeHandle, useState } from "react";
 import { View } from "react-native";
 import Checkbox from "../CheckBox";
@@ -34,7 +34,7 @@ export default React.forwardRef<ActivityQuestionRef, QuestionChildProps>(
             selected = index;
           }
         });
-        return SportLevels[SportLevels.length - 1 - selected];
+        return SportLevels[selected];
       },
     }));
 
@@ -47,11 +47,10 @@ export default React.forwardRef<ActivityQuestionRef, QuestionChildProps>(
     }
 
     const data: IData[] = [
-      { label: "Athlète", antIcon: "smile-circle" },
       { label: "Très sportif", antIcon: "smileo" },
-      { label: "Un peu sportif", antIcon: "meh" },
-      { label: "Peu sportif", antIcon: "frowno" },
-      { label: "Pas du tout sportif", antIcon: "frown" },
+      { label: "Sportif", antIcon: "meh" },
+      { label: "Débutant", antIcon: "frowno" },
+      { label: "Pas sportif", antIcon: "frown" },
     ];
 
     return (
@@ -63,7 +62,7 @@ export default React.forwardRef<ActivityQuestionRef, QuestionChildProps>(
         <View className="gap-2">
           {data.map((item, index) => (
             <Checkbox
-              key={index}
+              key={item.label}
               label={item.label}
               value={checkedItems[index]}
               onChange={() => handleChange(index)}

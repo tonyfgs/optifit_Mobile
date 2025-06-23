@@ -17,6 +17,7 @@ import GoalQuestion, { GoalQuestionRef } from "@/components/quiz/GoalQuestion";
 import HeightQuestion, {
   HeightQuestionRef,
 } from "@/components/quiz/HeightQuestion";
+import NameQuestion, { NameQuestionRef } from "@/components/quiz/NameQuestion";
 import SleepQuestion, {
   SleepQuestionRef,
 } from "@/components/quiz/SleepQuestion";
@@ -30,13 +31,16 @@ import Button from "@/components/ui/Button";
 import Screen from "@/components/ui/Screen";
 import Text from "@/components/ui/Text";
 import { useSession } from "@/ctx";
-import { useRouter } from "expo-router";
+import { UpdateUserDTO } from "@/services/dtos/dto.user";
+import { UserServiceRef } from "@/services/service.ref";
+import { router } from "expo-router";
 import React, { useRef, useState } from "react";
 import { View } from "react-native";
 
 export default function Quiz() {
+  const userService = UserServiceRef;
+
   const { signIn, session } = useSession();
-  const router = useRouter();
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const goalRef = useRef<GoalQuestionRef>(null);
@@ -47,8 +51,9 @@ export default function Quiz() {
   const beginnerRef = useRef<BeginnerQuestionRef>(null);
   const activityRef = useRef<ActivityQuestionRef>(null);
   const frequencyRef = useRef<FrequencyQuestionRef>(null);
-  const sportQuestionRef = useRef<SportQuestionRef>(null);
-  const sleepQuestionRef = useRef<SleepQuestionRef>(null);
+  const sportRef = useRef<SportQuestionRef>(null);
+  const sleepRef = useRef<SleepQuestionRef>(null);
+  const NameRef = useRef<NameQuestionRef>(null);
 
   interface Question<T = any> {
     component: React.ForwardRefExoticComponent<T & React.RefAttributes<any>>;
@@ -56,6 +61,7 @@ export default function Quiz() {
   }
 
   const questions: Question[] = [
+    { component: NameQuestion, props: { ref: NameRef } },
     { component: GoalQuestion, props: { ref: goalRef } },
     { component: GenderQuestion, props: { ref: genderRef } },
     {
@@ -71,15 +77,17 @@ export default function Quiz() {
       component: FrequencyQuestion,
       props: { ref: frequencyRef, isMale: genderRef.current?.getAnswer() },
     },
-    { component: SportQuestion, props: { ref: sportQuestionRef } },
-    { component: SleepQuestion, props: { ref: sleepQuestionRef } },
+    { component: SportQuestion, props: { ref: sportRef } },
+    { component: SleepQuestion, props: { ref: sleepRef } },
   ];
 
   const goNext = () => {
-    if (currentQuestionIndex < questions.length - 1) {
-      setCurrentQuestionIndex(currentQuestionIndex + 1);
-    } else {
-      Collect();
+    if (NameRef.current?.isOk()) {
+      if (currentQuestionIndex < questions.length - 1) {
+        setCurrentQuestionIndex(currentQuestionIndex + 1);
+      } else {
+        Collect();
+      }
     }
   };
 
@@ -87,18 +95,21 @@ export default function Quiz() {
     if (session) {
       session.healthProblems = [];
 
-      session.goals = goalRef.current?.getAnswer();
+      session.name = NameRef.current?.getAnswer();
+      session.goal = goalRef.current?.getAnswer();
       session.sexe = genderRef.current?.getAnswer();
       session.weight = weightRef.current?.getAnswer();
       session.height = heightRef.current?.getAnswer();
       session.age = ageRef.current?.getAnswer();
       session.sportLevel = activityRef.current?.getAnswer();
       session.nbSessionPerWeek = frequencyRef.current?.getAnswer();
-      session.sports = sportQuestionRef.current?.getAnswer();
-      session.sleepLevel = sleepQuestionRef.current?.getAnswer();
+      // session.sport = sportRef.current?.getAnswer();
+      session.sleepLevel = sleepRef.current?.getAnswer();
+
+      userService.updateUser(session as UpdateUserDTO);
+
       signIn(session);
     }
-
     router.replace("/(tabs)/(home)/HomeScreen");
   }
 

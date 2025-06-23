@@ -1,4 +1,4 @@
-import { EGoal, Goals } from "@/model/enums/Enums";
+import { EGoal, Goals } from "@/enums/enum.goal";
 import React, {
   forwardRef,
   ReactElement,
@@ -70,7 +70,7 @@ export default forwardRef<GoalQuestionRef, QuestionChildProps>(
         <View className="gap-2">
           {data.map((item, index) => (
             <CheckBox
-              key={index}
+              key={item.label}
               label={item.label}
               value={checkedItems[index]}
               onChange={() => handleChange(index)}

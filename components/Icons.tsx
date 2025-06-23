@@ -13,6 +13,7 @@ export type FontAwesome6IconNames =
   | "person-running"
   | "person-walking"
   | "person-hiking"
+  | "person-biking"
   | "skateboarding"
   | "bike"
   | "basketball"
@@ -21,6 +22,7 @@ export type FontAwesome6IconNames =
   | "setting"
   | "beer"
   | "shield-heart"
-  | "weight-scale";
+  | "weight-scale"
+  | "sports-handball";
 export type CommunityIconNames = keyof typeof MaterialCommunityIcons.glyphMap;
 export type IonIconNames = keyof typeof Ionicons.glyphMap;
