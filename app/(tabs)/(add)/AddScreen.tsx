@@ -22,9 +22,6 @@ export default function AddScreen() {
           <Text size="5xl" position="center" color="white">
             Générez un programme avec notre IA !
           </Text>
-          <Text size="3xl" weight="bold" position="center" color="white">
-            Souhaitez-vous commencer ?
-          </Text>
           <Text color="red" position="center" weight="bold">
             Attention ! Si vous possédez déjà un programme, celui-ci sera
             remplacé par le nouveau.

@@ -30,3 +30,5 @@ export const exercicesAssetMap: Record<string, any> = {
   "tirage_horizontal.png": require("./tirage_horizontal.png"),
   "tractions.png": require("./tractions.png"),
 };
+
+export type ExerciceType = keyof typeof exercicesAssetMap;

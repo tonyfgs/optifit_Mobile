@@ -1,5 +1,6 @@
 import ActivitiesComponent from "@/components/ActivitiesComponent";
 import CalendarComponent from "@/components/CalendarComponent";
+import GenerateProgramButton from "@/components/GenerateProgramButton";
 import SessionCardComponent from "@/components/SessionCardComponent";
 import Screen from "@/components/ui/Screen";
 import WelcomeComponent from "@/components/WelcomeComponent";
@@ -19,7 +20,7 @@ export default function HomeScreen() {
     const fetchData = async () => {
       try {
         const fetchedTraining = await service.getTraining(
-          "6abcb5cc-32fa-40b0-8799-2fb0a39106fd"
+          "b158746a-5ac5-47c7-8e6b-eec46ebd1f6c"
         );
         setTraining(fetchedTraining);
         if (fetchedTraining) saveTraining(fetchedTraining);
@@ -53,13 +54,15 @@ export default function HomeScreen() {
               <Text className="text-orange-500 font-semibold">Voir +</Text>
             </Link>
           </View>
-          {training ? (
+          {training != null ? (
             <SessionCardComponent
               session={training.sessions[0]}
               pos={0}
               canStart
             />
-          ) : null}
+          ) : (
+            <GenerateProgramButton />
+          )}
         </View>
 
         <View className="gap-2">
