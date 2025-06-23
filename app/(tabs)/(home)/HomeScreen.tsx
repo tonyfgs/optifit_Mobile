@@ -19,7 +19,7 @@ export default function HomeScreen() {
     const fetchData = async () => {
       try {
         const fetchedTraining = await service.getTraining(
-          "54c0a9eb-8981-4935-87e8-11792e324d4d"
+          "6abcb5cc-32fa-40b0-8799-2fb0a39106fd"
         );
         setTraining(fetchedTraining);
         if (fetchedTraining) saveTraining(fetchedTraining);

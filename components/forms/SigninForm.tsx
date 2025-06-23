@@ -1,8 +1,15 @@
-import { UserServiceRef } from "@/services/service.ref";
+import { IdentityServiceRef } from "@/services/service.ref";
+import { router } from "expo-router";
 import React from "react";
 import { View, ViewProps } from "react-native";
+import { v4 } from "react-native-uuid/dist/v4";
 import { isEmail } from "validator";
-import { EMPTY_FIELD, INVALID_EMAIL, NOT_MATCHING_PASSWORD } from "../Errors";
+import {
+  EMPTY_FIELD,
+  INVALID_EMAIL,
+  INVALID_PASSWORD,
+  NOT_MATCHING_PASSWORD,
+} from "../Errors";
 import Button from "../ui/Button";
 import FormError from "./FormError";
 import TextInput from "./FormInput";
@@ -16,7 +23,10 @@ export default React.forwardRef<any, ViewProps>(
     const [error, setError] = React.useState("");
     const [isFormValid, setIsFormValid] = React.useState(true);
 
-    const service = UserServiceRef;
+    const passwordRegex =
+      /^(?=.*\d)(?=.*[!@#$%^&*()_\-+=[\]{};':"\\|,.<>/?]).{6,}$/;
+
+    const service = IdentityServiceRef;
 
     const validateForm = () => {
       setError("");
@@ -28,28 +38,39 @@ export default React.forwardRef<any, ViewProps>(
       setIsFormValid(false);
     };
 
-    const onSubmit = () => {
-      if (email != "") {
-        if (isEmail(email)) {
-          if (password != "") {
-            if (confirmPassword != "") {
-              if (confirmPassword == password) {
-                validateForm();
-                service.register(email, password);
-              } else {
-                invalidateForm(NOT_MATCHING_PASSWORD);
-              }
-            } else {
-              invalidateForm(EMPTY_FIELD);
-            }
-          } else {
-            invalidateForm(EMPTY_FIELD);
-          }
-        } else {
-          invalidateForm(INVALID_EMAIL);
-        }
-      } else {
-        invalidateForm(EMPTY_FIELD);
+    const validateInputs = (): string | null => {
+      if (!email || !password || !confirmPassword) {
+        return EMPTY_FIELD;
+      }
+      if (!isEmail(email)) {
+        return INVALID_EMAIL;
+      }
+      if (!passwordRegex.test(password)) {
+        return INVALID_PASSWORD;
+      }
+      if (password !== confirmPassword) {
+        return NOT_MATCHING_PASSWORD;
+      }
+      return null;
+    };
+
+    const onSubmit = async () => {
+      const validationError = validateInputs();
+      if (validationError) {
+        invalidateForm(validationError);
+        return;
+      }
+      validateForm();
+      try {
+        await service.register({
+          username: v4(),
+          surname: v4(),
+          email: email,
+          password: password,
+        });
+        router.replace("/(auth)/log-in");
+      } catch (error) {
+        console.error(error);
       }
     };
 

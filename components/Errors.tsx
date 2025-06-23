@@ -1,5 +1,7 @@
 export const EMPTY_FIELD = "Un des champs est vide !";
 export const INVALID_EMAIL = "Adresse mail invalide !";
+export const INVALID_PASSWORD =
+  "Mot de passe faible (6 ou + caractères, lettres, chiffres, spéciaux)";
 export const NOT_MATCHING_PASSWORD = "Les mots de passe sont différents";
 
 export const NOT_FOUND = "Ressource introuvable :<";

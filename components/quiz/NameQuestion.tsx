@@ -18,7 +18,7 @@ export default forwardRef<any, QuestionChildProps>(({ ...props }, ref) => {
   }));
 
   return (
-    <Question question="Quel est votre nom ?" {...props} {...ref}>
+    <Question question="Quel est votre prénom ?" {...props} {...ref}>
       <View className="gap-4">
         <FormInput
           beforeIcon="user"

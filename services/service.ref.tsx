@@ -1,13 +1,10 @@
+import { IdentityServiceApi } from "./api/service.api.identity";
 import { TrainingServiceApi } from "./api/service.api.training";
-import { ICatalogService } from "./interfaces/service.interface.catalog";
+import { UserServiceApi } from "./api/service.api.user";
 import { IIdentityService } from "./interfaces/service.interface.identity";
 import { ITrainingService } from "./interfaces/service.interface.training";
 import { IUserService } from "./interfaces/service.interface.user";
-import { CatalogServiceStub } from "./stubs/services/stub.service.catalog";
-import { IdentityServiceStub } from "./stubs/services/stub.service.identity";
-import { UserServiceStub } from "./stubs/services/stub.service.user";
 
-export const CatalogServiceRef: ICatalogService = new CatalogServiceStub();
-export const UserServiceRef: IUserService = new UserServiceStub();
-export const IdentityServiceRef: IIdentityService = new IdentityServiceStub();
+export const UserServiceRef: IUserService = new UserServiceApi();
+export const IdentityServiceRef: IIdentityService = new IdentityServiceApi();
 export const TrainingServiceRef: ITrainingService = new TrainingServiceApi();

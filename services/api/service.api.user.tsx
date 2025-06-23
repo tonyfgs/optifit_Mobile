@@ -1,15 +1,36 @@
 import { UpdateUserDTO, UserDTO } from "../dtos/dto.user";
 import { IUserService } from "../interfaces/service.interface.user";
-import { AbstractServiceApi } from "./commons/service.api.abstract";
 
-export class UserServiceApi extends AbstractServiceApi implements IUserService {
-  private readonly URL = "https://catalogsvc.duckdns.org/api/exercices";
+export class UserServiceApi implements IUserService {
+  private readonly URL = "https://usersvc.duckdns.org/api/users";
+
+  async getByEmail(email: string): Promise<UserDTO> {
+    const response = await fetch(`${this.URL}/${email}`);
+
+    if (response.status !== 200) {
+      throw new Error(
+        `Erreur lors de la récupération des infos utilisateur: ${response.statusText}`
+      );
+    }
+
+    return response.json();
+  }
 
   async updateUser(user: UpdateUserDTO): Promise<UserDTO> {
-    const data = await this.request(`${URL}`, {
+    const response = await fetch(`${this.URL}/${user.email}`, {
       method: "PUT",
-      body: user,
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(user),
     });
-    return data;
+
+    if (response.status !== 204) {
+      throw new Error(
+        `Erreur lors de la prise en compte des modifications: ${response.statusText}`
+      );
+    }
+
+    return response.json();
   }
 }

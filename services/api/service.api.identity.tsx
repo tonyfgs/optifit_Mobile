@@ -1,34 +1,40 @@
-import { setItemAsync } from "expo-secure-store";
-import { AccountDTO } from "../dtos/dto.identity";
+import { LoginDTO, RegisterDTO } from "../dtos/dto.identity";
+import { UserDTO } from "../dtos/dto.user";
 import { IIdentityService } from "../interfaces/service.interface.identity";
-import { AbstractServiceApi } from "./commons/service.api.abstract";
 
-export class IdentityServiceApi
-  extends AbstractServiceApi
-  implements IIdentityService
-{
-  private readonly URL = "https://identitysvc.duckdns.org";
+export class IdentityServiceApi implements IIdentityService {
+  private readonly URL = "https://identitysvc.duckdns.org/api";
 
-  async register(account: AccountDTO): Promise<AccountDTO> {
-    const data = await this.request(`${URL}`, {
+  async register(dto: RegisterDTO): Promise<boolean> {
+    const response = await fetch(`${this.URL}/RegisterApi`, {
       method: "POST",
-      body: account,
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(dto),
     });
-    return data;
+    if (response.status !== 201) {
+      throw new Error(
+        `Erreur lors de la création de compte: ${response.statusText}`
+      );
+    }
+
+    return true;
   }
 
-  async login(account: AccountDTO): Promise<AccountDTO> {
-    const data = await this.request(`${URL}`, {
-      method: "GET",
-      body: account,
+  async login(dto: LoginDTO): Promise<UserDTO> {
+    const response = await fetch(`${this.URL}/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(dto),
     });
 
-    if (!data.ok) throw new Error(`Auth failed: ${data.status}`);
-    const json = await data.json();
+    if (response.status !== 200) {
+      throw new Error(`Erreur lors de la connexion: ${response.statusText}`);
+    }
 
-    await setItemAsync(this.ACCESS_TOKEN_PATH, json.access_token);
-    await setItemAsync(this.REFRESH_TOKEN_PATH, json.refresh_token);
-
-    return json;
+    return response.json();
   }
 }

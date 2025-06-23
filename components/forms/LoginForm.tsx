@@ -1,5 +1,5 @@
 import { useSession } from "@/ctx";
-import { users } from "@/services/stubs/data/stub.data.users";
+import { IdentityServiceRef } from "@/services/service.ref";
 import { router } from "expo-router";
 import React from "react";
 import { View, ViewProps } from "react-native";
@@ -12,6 +12,7 @@ import PasswordTextInput from "./SecretTextInput";
 
 export default React.forwardRef<any, ViewProps>(
   ({ ...props }, ref): React.ReactElement => {
+    const service = IdentityServiceRef;
     const [email, setEmail] = React.useState("");
     const [password, setPassword] = React.useState("");
     const [error, setError] = React.useState("");
@@ -28,13 +29,24 @@ export default React.forwardRef<any, ViewProps>(
       setIsFormValid(false);
     };
 
-    const onSubmit = () => {
+    const onSubmit = async () => {
       if (email != "") {
         if (isEmail(email)) {
           if (password != "") {
             validateForm();
-            signIn(users[0]);
-            router.replace("/HomeScreen");
+            try {
+              const user = await service.login({
+                email: email,
+                password: password,
+              });
+
+              signIn(user);
+              router.replace("/HomeScreen");
+
+              console.log(user);
+            } catch (err: any) {
+              console.log(err?.message);
+            }
           } else {
             invalidateForm(EMPTY_FIELD);
           }

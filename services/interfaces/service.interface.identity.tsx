@@ -1,6 +1,7 @@
-import { AccountDTO } from "../dtos/dto.identity";
+import { LoginDTO, RegisterDTO } from "../dtos/dto.identity";
+import { UserDTO } from "../dtos/dto.user";
 
 export interface IIdentityService {
-  register(account: AccountDTO): Promise<AccountDTO>;
-  login(account: AccountDTO): Promise<AccountDTO>;
+  register(account: RegisterDTO): Promise<boolean>;
+  login(account: LoginDTO): Promise<UserDTO>;
 }
