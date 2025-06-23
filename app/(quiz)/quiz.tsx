@@ -31,11 +31,15 @@ import Button from "@/components/ui/Button";
 import Screen from "@/components/ui/Screen";
 import Text from "@/components/ui/Text";
 import { useSession } from "@/ctx";
+import { UpdateUserDTO } from "@/services/dtos/dto.user";
+import { UserServiceRef } from "@/services/service.ref";
 import { router } from "expo-router";
 import React, { useRef, useState } from "react";
 import { View } from "react-native";
 
 export default function Quiz() {
+  const userService = UserServiceRef;
+
   const { signIn, session } = useSession();
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -99,8 +103,11 @@ export default function Quiz() {
       session.age = ageRef.current?.getAnswer();
       session.sportLevel = activityRef.current?.getAnswer();
       session.nbSessionPerWeek = frequencyRef.current?.getAnswer();
-      session.sport = sportRef.current?.getAnswer();
+      // session.sport = sportRef.current?.getAnswer();
       session.sleepLevel = sleepRef.current?.getAnswer();
+
+      userService.updateUser(session as UpdateUserDTO);
+
       signIn(session);
     }
     router.replace("/(tabs)/(home)/HomeScreen");

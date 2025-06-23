@@ -1,7 +1,7 @@
 import { StringUtils } from "@/utils/string.utils";
 import React, { forwardRef, useImperativeHandle, useState } from "react";
 import { View } from "react-native";
-import FormInput from "../form/FormInput";
+import FormInput from "../forms/FormInput";
 import Question, { QuestionChildProps } from "./Question";
 
 export interface NameQuestionRef {

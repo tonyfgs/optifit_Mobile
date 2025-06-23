@@ -1,4 +1,4 @@
-import { ESportLevel, SportLevels } from "@/enum/enum.sport-level";
+import { ESportLevel, SportLevels } from "@/enums/enum.sport-level";
 import React, { useImperativeHandle, useState } from "react";
 import { View } from "react-native";
 import Checkbox from "../CheckBox";

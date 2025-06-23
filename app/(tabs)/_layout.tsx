@@ -1,4 +1,5 @@
 import { useSession } from "@/ctx";
+import { isQuizDone } from "@/services/dtos/dto.user";
 import { AntDesign, Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { Redirect, Tabs } from "expo-router";
 import React from "react";
@@ -15,13 +16,13 @@ export default function TabBarLayout() {
   if (!session) {
     return <Redirect href={"/log-in"} />;
   }
-  if (!session.isQuizDone()) {
+
+  if (!isQuizDone(session)) {
     return <Redirect href={"/quiz"} />;
   }
 
   return (
-
-      <Tabs
+    <Tabs
       screenOptions={{
         headerShown: false,
       }}

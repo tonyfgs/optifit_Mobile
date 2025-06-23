@@ -1,31 +1,55 @@
-import { ExerciceDTO } from "@/api/service/dto/dto.training";
-import WorkoutPresentationComponent from "@/components/WorkoutPresentationComponent";
-import { useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import BackButton from "@/components/BackButton";
+import LinearProgressBar from "@/components/LinearProgressBar";
+import Screen from "@/components/ui/Screen";
+import Text from "@/components/ui/Text";
+import { useTrainingStore } from "@/stores/training.store";
+import { router } from "expo-router";
+import React from "react";
+import { ImageBackground, View } from "react-native";
 
 export default function WorkoutScreen() {
-  const params = useLocalSearchParams();
-  const [workout, setWorkout] = useState<ExerciceDTO | null>(null);
+  const exercice = useTrainingStore((s) => s.getCurrentExercice());
 
-  useEffect(() => {
-    if (typeof params.workout === "string") {
-      try {
-        const parsed = JSON.parse(params.workout);
-        setWorkout(parsed);
-      } catch (error) {}
-    }
-  }, []);
-
-  if (!workout) {
-    return (
-      <Text style={{ padding: 20, margin: 30 }}>Aucune donnée reçue.</Text>
-    );
-  }
-
-  return (
-    <View>
-      <WorkoutPresentationComponent workout={workout} />r
-    </View>
-  );
+  return exercice != null ? (
+    <ImageBackground
+      className="h-full w-full"
+      source={require("assets/images/backgroundWourkout.jpg")}
+      blurRadius={3}
+    >
+      <Screen className="justify-between">
+        <BackButton
+          onPress={() => {
+            router.replace("/SessionDetailScreen");
+          }}
+        />
+        <View className="items-center gap-12">
+          <Text size="4xl" weight="bold" color="white" position="center">
+            {exercice.name}
+          </Text>
+          <Text className="italic" size="xl" color="white" position="center">
+            {exercice.description_Template}
+          </Text>
+          <View className="items-center gap-4">
+            <Text
+              size="xl"
+              color="white"
+              position="center"
+              className="border-2 border-white px-3 py-1 rounded-full"
+            >
+              {exercice.nbSets} x {exercice.nbReps} reps
+            </Text>
+            <Text
+              size="xl"
+              color="white"
+              position="center"
+              className="border-2 border-white px-3 py-1 rounded-full"
+            >
+              {exercice.restingTime}s de repos entre chaque série
+            </Text>
+          </View>
+          <LinearProgressBar duration={exercice.restingTime} />
+        </View>
+      </Screen>
+    </ImageBackground>
+  ) : null;
 }

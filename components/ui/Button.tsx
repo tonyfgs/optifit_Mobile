@@ -11,7 +11,6 @@ export type ButtonStyle = "default" | "outline" | "secondary";
 export interface ButtonProps extends TouchableOpacityProps {
   size?: Size;
   style?: ButtonStyle;
-  insideClassName?: string;
   beforeIcon?: AntDesignIconNames;
   afterIcon?: AntDesignIconNames;
 }
@@ -25,7 +24,6 @@ export default React.forwardRef<any, ButtonProps>(
       afterIcon,
       onPress,
       className,
-      insideClassName,
       children,
       ...props
     },
