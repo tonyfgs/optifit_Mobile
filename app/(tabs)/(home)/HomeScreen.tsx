@@ -1,8 +1,10 @@
 import ActivitiesComponent from "@/components/ActivitiesComponent";
 import CalendarComponent from "@/components/CalendarComponent";
+import GenerateProgramButton from "@/components/GenerateProgramButton";
 import SessionCardComponent from "@/components/SessionCardComponent";
 import Screen from "@/components/ui/Screen";
 import WelcomeComponent from "@/components/WelcomeComponent";
+import { useSession } from "@/ctx";
 import { TrainingDTO } from "@/services/dtos/dto.training";
 import { TrainingServiceRef } from "@/services/service.ref";
 import { useTrainingStore } from "@/stores/training.store";
@@ -15,21 +17,24 @@ export default function HomeScreen() {
   const service = TrainingServiceRef;
   const saveTraining = useTrainingStore().setTraining;
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const fetchedTraining = await service.getTraining(
-          "6abcb5cc-32fa-40b0-8799-2fb0a39106fd"
-        );
-        setTraining(fetchedTraining);
-        if (fetchedTraining) saveTraining(fetchedTraining);
-      } catch (err: any) {
-        console.log(err);
-      }
-    };
+  const session = useSession();
 
-    fetchData();
-  }, []);
+  useEffect(() => {
+    const programId = session.session?.program;
+    if (programId != null) {
+      const fetchData = async () => {
+        try {
+          const fetchedTraining = await service.getTraining(programId);
+          setTraining(fetchedTraining);
+          if (fetchedTraining) saveTraining(fetchedTraining);
+        } catch (err: any) {
+          console.log(err);
+        }
+      };
+
+      fetchData();
+    }
+  }, [session.session?.program]);
 
   return (
     <ScrollView className="h-full ">
@@ -53,13 +58,15 @@ export default function HomeScreen() {
               <Text className="text-orange-500 font-semibold">Voir +</Text>
             </Link>
           </View>
-          {training ? (
+          {training != null ? (
             <SessionCardComponent
               session={training.sessions[0]}
               pos={0}
               canStart
             />
-          ) : null}
+          ) : (
+            <GenerateProgramButton />
+          )}
         </View>
 
         <View className="gap-2">

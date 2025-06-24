@@ -59,12 +59,15 @@ export default function SessionDetailScreen() {
               {session?.name}
             </Text>
             <View className="flex-row justify-center items-center gap-4">
-              {getTargets(session.exercices).map((target) => (
-                <TargetChip
-                  key={target.toString()}
-                  target={target as ETarget}
-                />
-              ))}
+              {getTargets(session.exercices).map(
+                (target) =>
+                  target && (
+                    <TargetChip
+                      key={target.toString()}
+                      target={target as ETarget}
+                    />
+                  )
+              )}
             </View>
           </View>
           <View className="flex-row justify-center items-center gap-6">
@@ -127,22 +130,19 @@ export default function SessionDetailScreen() {
               padding: 20,
             }}
           >
-            <ScrollView>
-              <View className="gap-4">
-                <Text className="text-center text-gray-700">
-                  Liste des exercices
-                </Text>
-
-                <View className="gap-4">
-                  {session.exercices.map((exercice, index) => (
-                    <ExerciceCard
-                      key={exercice.id}
-                      exercice={exercice}
-                      pos={index}
-                      canStart
-                    />
-                  ))}
-                </View>
+            <ScrollView className="gap-4">
+              <Text className="text-center text-gray-700">
+                Liste des exercices
+              </Text>
+              <View className="gap-2">
+                {session.exercices.map((exercice, index) => (
+                  <ExerciceCard
+                    key={exercice.id}
+                    exercice={exercice}
+                    pos={index}
+                    canStart
+                  />
+                ))}
               </View>
             </ScrollView>
           </View>

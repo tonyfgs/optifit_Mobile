@@ -87,7 +87,7 @@ export function getTargets(exercices: ExerciceDTO[]): string[] {
   const targets = new Set<ETarget>();
 
   exercices.forEach((x) => {
-    targets.add(x.target_Template);
+    if (x) targets.add(x.target_Template);
   });
 
   return Array.from(targets);

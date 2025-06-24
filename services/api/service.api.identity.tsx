@@ -13,6 +13,7 @@ export class IdentityServiceApi implements IIdentityService {
       },
       body: JSON.stringify(dto),
     });
+
     if (response.status !== 201) {
       throw new Error(
         `Erreur lors de la création de compte: ${response.statusText}`
@@ -35,6 +36,6 @@ export class IdentityServiceApi implements IIdentityService {
       throw new Error(`Erreur lors de la connexion: ${response.statusText}`);
     }
 
-    return response.json();
+    return await response.json();
   }
 }

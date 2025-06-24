@@ -1,3 +1,7 @@
+import {
+  exercicesAssetMap,
+  ExerciceType,
+} from "@/assets/images/exercices/asset-map";
 import { ExerciceDTO } from "@/services/dtos/dto.training";
 import { useTrainingStore } from "@/stores/training.store";
 import { Ionicons } from "@expo/vector-icons";
@@ -9,6 +13,10 @@ interface Props {
   exercice: ExerciceDTO;
   pos: number;
   canStart?: boolean;
+}
+
+function isExerciceType(value: string): value is ExerciceType {
+  return value in exercicesAssetMap;
 }
 
 export default function ExerciceCard({
@@ -29,7 +37,11 @@ export default function ExerciceCard({
     <View className="flex-row justify-between items-center gap-2 bg-gray-100 p-4 rounded-2xl">
       <View className="flex-row items-center gap-3">
         <Image
-          source={require("assets/images/TrainingPresentation.png")}
+          source={
+            isExerciceType(exercice.imageUrl_Template)
+              ? exercicesAssetMap[exercice.imageUrl_Template]
+              : exercicesAssetMap["superman.png"]
+          }
           className="w-16 h-16 rounded-md"
         />
         <View className="gap-1">

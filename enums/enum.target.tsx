@@ -1,6 +1,6 @@
 export const ETarget = {
   CHEST: "CHEST",
-  LEG: "LEG",
+  LEGS: "LEGS",
   ARMS: "ARMS",
   CARDIO: "CARDIO",
   BACK: "BACK",
@@ -15,7 +15,7 @@ export function ToString(target: ETarget): string {
   switch (target) {
     case "CHEST":
       return "Torse";
-    case "LEG":
+    case "LEGS":
       return "Jambes";
     case "ARMS":
       return "Bras";
