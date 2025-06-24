@@ -112,16 +112,18 @@ export default function Quiz() {
       session.sleepLevel = sleepRef.current?.getAnswer();
 
       try {
-        await service.updateUser({
+        const user = await service.updateUser({
           ...session,
         });
+        if (user) {
+          signIn(session);
+          router.replace("/(tabs)/(home)/HomeScreen");
+        }
       } catch (err: any) {
         console.log(err?.message);
+        router.replace("/(tabs)/(home)/HomeScreen");
       }
-
-      signIn(session);
     }
-    router.replace("/(tabs)/(home)/HomeScreen");
   }
 
   return (

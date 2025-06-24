@@ -19,6 +19,7 @@ export interface UserDTO {
   sportLevel?: ESportLevel;
   sports?: ESport[];
   healthProblems?: EHealthProblem[];
+  program?: string;
 }
 
 export interface UpdateUserDTO {
@@ -37,6 +38,7 @@ export interface UpdateUserDTO {
   sportLevel?: ESportLevel;
   sports?: ESport[];
   healthProblems?: EHealthProblem[];
+  program?: string;
 }
 
 export function isQuizDone(user: UserDTO): boolean {

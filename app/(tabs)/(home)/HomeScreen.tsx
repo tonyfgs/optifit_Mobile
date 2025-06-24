@@ -4,6 +4,7 @@ import GenerateProgramButton from "@/components/GenerateProgramButton";
 import SessionCardComponent from "@/components/SessionCardComponent";
 import Screen from "@/components/ui/Screen";
 import WelcomeComponent from "@/components/WelcomeComponent";
+import { useSession } from "@/ctx";
 import { TrainingDTO } from "@/services/dtos/dto.training";
 import { TrainingServiceRef } from "@/services/service.ref";
 import { useTrainingStore } from "@/stores/training.store";
@@ -16,21 +17,24 @@ export default function HomeScreen() {
   const service = TrainingServiceRef;
   const saveTraining = useTrainingStore().setTraining;
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const fetchedTraining = await service.getTraining(
-          "b158746a-5ac5-47c7-8e6b-eec46ebd1f6c"
-        );
-        setTraining(fetchedTraining);
-        if (fetchedTraining) saveTraining(fetchedTraining);
-      } catch (err: any) {
-        console.log(err);
-      }
-    };
+  const session = useSession();
 
-    fetchData();
-  }, []);
+  useEffect(() => {
+    const programId = session.session?.program;
+    if (programId != null) {
+      const fetchData = async () => {
+        try {
+          const fetchedTraining = await service.getTraining(programId);
+          setTraining(fetchedTraining);
+          if (fetchedTraining) saveTraining(fetchedTraining);
+        } catch (err: any) {
+          console.log(err);
+        }
+      };
+
+      fetchData();
+    }
+  }, [session.session?.program]);
 
   return (
     <ScrollView className="h-full ">

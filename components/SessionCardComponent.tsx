@@ -63,12 +63,15 @@ export default function SessionCardComponent({
                 {session.name}
               </Text>
               <View className="flex-row gap-2">
-                {getTargets(session.exercices).map((target) => (
-                  <TargetChip
-                    key={target.toString()}
-                    target={target as ETarget}
-                  />
-                ))}
+                {getTargets(session.exercices).map(
+                  (target) =>
+                    target && (
+                      <TargetChip
+                        key={target.toString()}
+                        target={target as ETarget}
+                      />
+                    )
+                )}
               </View>
             </View>
             {canStart ? (

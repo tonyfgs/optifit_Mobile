@@ -1,26 +1,40 @@
 import { TrainingDTO } from "../dtos/dto.training";
+import { UserDTO } from "../dtos/dto.user";
 import { ITrainingService } from "../interfaces/service.interface.training";
 
 export class TrainingServiceApi implements ITrainingService {
-  private readonly URL =
-    "https://trainingsvc.duckdns.org/api/training/trainingprograms";
+  private readonly URL = "https://trainingsvc.duckdns.org/api";
 
   async getTraining(id: string): Promise<TrainingDTO | undefined> {
-    const response = await fetch(`${this.URL}/${id}`);
+    const response = await fetch(`${this.URL}/training/trainingprograms/${id}`);
+
     if (!response.ok) {
       throw new Error(
-        `Erreur lors du chargement du training ${id}: ${response.statusText}`
+        `Erreur lors du chargement du programme ${id}: ${response.statusText}`
       );
     }
-    const data = await response.json();
-    return data;
+
+    return await response.json();
   }
 
-  createTraining(training: TrainingDTO): Promise<TrainingDTO | undefined> {
-    throw new Error("Method not implemented.");
-  }
+  async generateTraining(user: UserDTO): Promise<TrainingDTO | undefined> {
+    const response = await fetch(
+      `${this.URL}/ai/TrainingProgramGeneration/generate`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(user),
+      }
+    );
 
-  deleteTraining(id: string): Promise<TrainingDTO | undefined> {
-    throw new Error("Method not implemented.");
+    // if (response.status !== 200) {
+    //   throw new Error(
+    //     `Erreur lors de la génération du programme: ${response.statusText}`
+    //   );
+    // }
+
+    return await response.json();
   }
 }

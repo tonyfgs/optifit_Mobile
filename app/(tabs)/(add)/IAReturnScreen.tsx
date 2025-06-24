@@ -12,8 +12,8 @@ import { ScrollView, View } from "react-native";
 export default function IAReturnScreen() {
   const training = useTrainingStore((s) => s.training);
 
-  function goBack() {
-    router.replace("/AddScreen");
+  function accept() {
+    router.replace("/HomeScreen");
   }
 
   return training != null ? (
@@ -51,11 +51,8 @@ export default function IAReturnScreen() {
         ))}
       </ScrollView>
       <View className="absolute right-4 bottom-4 z-10 flex-row justify-center items-center gap-4">
-        <Button className="h-16 w-16 mb-4 bg-green-500">
+        <Button onPress={accept} className="h-16 w-16 mb-4 bg-green-500">
           <AntDesign name={"check"} size={24} />
-        </Button>
-        <Button onPress={goBack} className="h-16 w-16 mb-4 bg-red-500">
-          <AntDesign name={"close"} size={24} />
         </Button>
       </View>
     </Screen>

@@ -10,7 +10,7 @@ export default function SessionsScreen() {
   const sessions = useTrainingStore((state) => state.training)?.sessions;
 
   return (
-    <Screen>
+    <Screen className="gap-8">
       <Text size="3xl" position="center" weight="extrabold">
         Sessions
       </Text>

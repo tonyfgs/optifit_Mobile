@@ -1,22 +1,55 @@
 import Screen from "@/components/ui/Screen";
 import Text from "@/components/ui/Text";
+import { useSession } from "@/ctx";
+import { TrainingServiceRef, UserServiceRef } from "@/services/service.ref";
+import { useTrainingStore } from "@/stores/training.store";
 import { ResizeMode, Video } from "expo-av";
 import { router } from "expo-router";
 import React, { useEffect } from "react";
 import { View } from "react-native";
 
 export default function LoadingScreen() {
-  function wait(ms: number) {
-    return new Promise((resolve) => setTimeout(resolve, ms));
-  }
+  const { session, signIn } = useSession();
+  const trainingService = TrainingServiceRef;
+  const userService = UserServiceRef;
+  const saveTraining = useTrainingStore().setTraining;
 
   useEffect(() => {
-    async function generate() {
-      await wait(5000);
-      router.push("/IAReturnScreen");
-    }
+    let isActive = true;
+
+    const generate = async () => {
+      try {
+        if (!session) {
+          router.replace("/log-in");
+          return;
+        }
+
+        const program = await trainingService.generateTraining(session);
+        console.log(program);
+        if (!isActive) return;
+
+        if (!program) {
+          router.replace("/AddScreen");
+          return;
+        }
+
+        saveTraining(program);
+        session.program = program.id;
+        await userService.updateUser({ ...session });
+        signIn(session);
+        router.replace("/IAReturnScreen");
+      } catch (err) {
+        // console.error("Erreur lors de la génération du programme :", err);
+        if (isActive) router.replace("/IAReturnScreen");
+      }
+    };
+
     generate();
-  }, []);
+
+    return () => {
+      isActive = false;
+    };
+  }, [session]);
 
   return (
     <Screen className="justify-center items-center gap-12 bg-white">

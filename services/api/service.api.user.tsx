@@ -13,10 +13,11 @@ export class UserServiceApi implements IUserService {
       );
     }
 
-    return response.json();
+    return await response.json();
   }
 
   async updateUser(user: UpdateUserDTO): Promise<UserDTO> {
+    console.log(user);
     const response = await fetch(`${this.URL}/${user.email}`, {
       method: "PUT",
       headers: {
@@ -25,12 +26,14 @@ export class UserServiceApi implements IUserService {
       body: JSON.stringify(user),
     });
 
-    if (response.status !== 204) {
-      throw new Error(
-        `Erreur lors de la prise en compte des modifications: ${response.statusText}`
-      );
-    }
+    console.log(response);
 
-    return response.json();
+    // if (response.status !== 200) {
+    //   throw new Error(
+    //     `Erreur lors de la prise en compte des modifications: ${response.statusText}`
+    //   );
+    // }
+
+    return await response.json();
   }
 }
